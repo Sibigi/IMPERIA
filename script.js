@@ -1,1 +1,1 @@
-console.log("Imperia initialized");
+console.log("Imperia initialized safely.");
