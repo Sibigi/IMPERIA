@@ -7,8 +7,8 @@ const feedContent = document.getElementById('feedContent');
 { name: 'Privacy Circle', members: '5 members' }
 ];
 ​const posts = [
-{ author: 'Aman', content: 'Security audit passed.' },
-{ author: 'Priya', content: 'Loving the new privacy controls.' }
+{ author: 'Sibigi, content: 'Security audit passed.' },
+{ author: 'Priyanka, content: 'Loving the new privacy controls.' }
 ];
 ​const renderEncryptedGroups = () => {
 const groupsHTML = groups.map(group =>  <div class="group-item"> <strong>${group.name}</strong> <p>${group.members}</p> </div>
