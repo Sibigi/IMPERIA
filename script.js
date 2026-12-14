@@ -1,1 +1,3 @@
-console.log("Imperia initialized safely.");
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('Imperia Security Ready.');
+});
