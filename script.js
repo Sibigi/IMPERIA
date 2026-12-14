@@ -4,15 +4,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedContent = document.getElementById('feedContent');
 
   const posts = [
-    { author: 'Aman', content: 'Security first! End-to-end encryption activated.' },
-    { author: 'Priya', content: 'Loving the clean interface of Imperia.' }
+    { author: 'Aman', content: 'Security audit passed.' },
+    { author: 'Priya', content: 'Loving the new interface.' }
   ];
 
   const renderEncryptedGroups = () => {
-    feedContent.innerHTML = `<div class="content-section">
-      <h2>Encrypted Groups</h2>
-      <p>Your private circles are protected with end-to-end encryption.</p>
-    </div>`;
+    feedContent.innerHTML = `
+      <div class="content-box">
+        <h2>Encrypted Groups</h2>
+        <p>Your private circles are protected.</p>
+      </div>
+    `;
   };
 
   const renderPersonalFeed = () => {
@@ -23,14 +25,21 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
 
-    feedContent.innerHTML = `<div class="content-section">
-      <h2>Personal Feed</h2>
-      ${postsHTML}
-    </div>`;
+    feedContent.innerHTML = `
+      <div class="feed-box">
+        <h2>Personal Feed</h2>
+        ${postsHTML}
+      </div>
+    `;
   };
 
-  if (encryptedGroupsBtn) encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
-  if (personalFeedBtn) personalFeedBtn.addEventListener('click', renderPersonalFeed);
+  if (encryptedGroupsBtn) {
+    encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
+  }
+
+  if (personalFeedBtn) {
+    personalFeedBtn.addEventListener('click', renderPersonalFeed);
+  }
 
   renderPersonalFeed();
 });
