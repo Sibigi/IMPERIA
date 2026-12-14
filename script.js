@@ -1,22 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const encryptedGroupsBtn = document.getElementById('encrypted-groups-btn');
-    const personalFeedBtn = document.getElementById('personal-feed-btn');
-    const feedContent = document.getElementById('feed-content');
+  const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
+  const personalFeedBtn = document.getElementById('personalFeedBtn');
+  const feedContent = document.getElementById('feedContent');
 
-    const renderEncryptedGroups = () => {
-        feedContent.innerHTML = '<h2>Encrypted Groups</h2><p>Here you can create and manage your end-to-end encrypted communication groups securely.</p>';
-    };
+  const renderEncryptedGroups = () => {
+    feedContent.innerHTML = `<div class="content-section">
+      <h2>Encrypted Groups</h2>
+      <p>Your private circles are protected with end-to-end encryption.</p>
+    </div>`;
+  };
 
-    const renderPersonalFeed = () => {
-        feedContent.innerHTML = '<h2>Personal Feed</h2><p>Your secure personal feed updates will appear here.</p>';
-    };
+  const renderPersonalFeed = () => {
+    feedContent.innerHTML = `<div class="content-section">
+      <h2>Personal Feed</h2>
+      <div class="post">
+        <p>Welcome to your encrypted feed. More updates coming soon.</p>
+      </div>
+    </div>`;
+  };
 
-    if (encryptedGroupsBtn) {
-        encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
-    }
-    if (personalFeedBtn) {
-        personalFeedBtn.addEventListener('click', renderPersonalFeed);
-    }
+  if (encryptedGroupsBtn) {
+    encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
+  }
+  if (personalFeedBtn) {
+    personalFeedBtn.addEventListener('click', renderPersonalFeed);
+  }
 
-    renderEncryptedGroups();
+  // Initial render
+  renderPersonalFeed();
 });
