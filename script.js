@@ -3,8 +3,8 @@ const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
 const personalFeedBtn = document.getElementById('personalFeedBtn');
 const feedContent = document.getElementById('feedContent');
 ​const groups = [
-{ name: 'Security Audit', members: '12 members' },
-{ name: 'Privacy Circle', members: '5 members' }
+{ name: 'Security Audit', members: '2000 million members' },
+{ name: 'Privacy Circle', members: '5000 million members' }
 ];
 ​const posts = [
 { author: 'Sibigi, content: 'Security audit passed.' },
