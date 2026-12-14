@@ -1,36 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const biometricBtn = document.getElementById('biometric-btn');
+    const encryptedGroupsBtn = document.querySelector('button:nth-child(1)');
+    const personalFeedBtn = document.querySelector('button:nth-child(2)');
 
-    const loginBtn = document.getElementById('login-btn');
+    const feedTitle = document.querySelector('#feed-area h1');
 
-
-    biometricBtn.addEventListener('click', () => {
-        alert('Biometric scan simulated. Proceeding...');
+    encryptedGroupsBtn.addEventListener('click', () => {
+        feedTitle.innerText = 'Encrypted Groups';
+        // यहाँ एन्क्रिप्टेड ग्रुप्स की लिस्ट लोड करने का लॉजिक आएगा
     });
 
-    loginBtn.addEventListener('click', () => {
-        const userId = document.getElementById('user-id').value.trim();
-
-
-        if (!userId) {
-            alert('Please enter your ID or Phone Number.');
-            return;
-        }
-
-        alert(`Verifying ${userId}...`);
+    personalFeedBtn.addEventListener('click', () => {
+        feedTitle.innerText = 'Personal Feed';
+        // यहाँ पर्सनल फ़ीड लोड करने का लॉजिक आएगा
     });
-});
-loginBtn.addEventListener('click', () => {
-    const userId = document.getElementById('user-id').value.trim();
-
-    if (!userId) {
-        alert('Please enter your ID or Phone Number.');
-        return;
-    }
-
-    if (userId.toLowerCase() === 'admin' || userId.length > 3) {
-        alert(`Access Granted to ${userId}. Welcome to Imperia.`);
-    } else {
-        alert('Invalid ID. Access Denied.');
-    }
 });
