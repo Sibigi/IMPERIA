@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperia Security Portal</title>
+    <title>Imperia Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="login-container">
-        <h1>Imperia Security Portal</h1>
-        <input type="text" id="user-id" placeholder="Enter ID / Phone Number" required>
-        <button id="biometric-btn">Authenticate Biometric</button>
-        <button id="login-btn">Verify & Enter</button>
+    <div id="dashboard-container">
+        <aside id="sidebar">
+            <h2>Privacy Controls</h2>
+            <ul>
+                <li><button>Encrypted Groups</button></li>
+                <li><button>Personal Feed</button></li>
+            </ul>
+        </aside>
+        <main id="feed-area">
+            <h1>Imperia Feed</h1>
+            <div id="posts-container"></div>
+        </main>
     </div>
     <script src="script.js"></script>
 </body>
