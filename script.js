@@ -1,7 +1,7 @@
 const userRole = 'company';
 
 async function fetchLiveNews() {
-  const url = 'https://newsapi.org/v2/top-headlines?country=in&category=technology&pageSize=5&apiKey=YOUR_API_KEY';
+  const url = 'https://newsapi.org/v2/top-headlines?country=in&category=technology&pageSize=5&apiKey=d4a3e907d9ed41e7851dd3217d5123df';
   try {
     const response = await fetch(url);
     const data = await response.json();
