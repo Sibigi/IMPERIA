@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const posts = [
-    { author: 'Sibigi', content: 'Security audit passed.' },
-    { author: 'Priyanka', content: 'Loving the new privacy settings.' }
+    { author: 'Sibigi mani nair', content: 'Security audit passed.' },
+    { author: 'Priyanka nair', content: 'Loving the new privacy settings.' }
   ];
 
   const renderEncryptedGroups = () => {
