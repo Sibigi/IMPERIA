@@ -21,7 +21,7 @@ const groups = [
 ];
 
 const posts = [
-  { author: 'Sibigi nair', content: 'Security audit passed.' },
+  { author: 'Sibigi mani nair', content: 'Security audit passed.' },
   { author: 'Priyanka nair', content: 'Loving the new privacy settings.' }
 ];
 
