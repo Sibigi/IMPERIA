@@ -64,3 +64,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderPersonalFeed();
 });
+followCompany = () => { localStorage.setItem('companyFollowed', 'true'); renderPersonalFeed(); };
