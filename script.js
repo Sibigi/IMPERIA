@@ -1,3 +1,8 @@
+const userRole = 'company';
+document.addEventListener('DOMContentLoaded', () => {
+  fetchLiveNews();
+  // बाकी रेंडरिंग लॉजिक यहाँ रहेगा
+});
 document.addEventListener('DOMContentLoaded', () => {
   const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
   const personalFeedBtn = document.getElementById('personalFeedBtn');
