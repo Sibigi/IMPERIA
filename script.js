@@ -5,10 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 document.addEventListener('DOMContentLoaded', () => {
   const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
+ encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
+  personalFeedBtn.addEventListener('click', renderPersonalFeed); 
   const personalFeedBtn = document.getElementById('personalFeedBtn');
   const feedContent = document.getElementById('feedContent');
-
-  const groups = [
+  const groups =
     { name: 'Security Audit', members: '2000 million members' },
     { name: 'Privacy Circle', members: '5000 million members' }
   ];
