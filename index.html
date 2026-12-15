@@ -11,13 +11,14 @@
         <aside id="sidebar">
             <h2>Privacy Controls</h2>
             <ul>
-                <li><button>Encrypted Groups</button></li>
-                <li><button>Personal Feed</button></li>
+                <li><button id="encryptedGroupsBtn">Encrypted Groups</button></li>
+                <li><button id="personalFeedBtn">Personal Feed</button></li>
             </ul>
         </aside>
         <main id="feed-area">
+            <div id="news-ticker">Loading news...</div>
             <h1>Imperia Feed</h1>
-            <div id="posts-container"></div>
+            <div id="feedContent"></div>
         </main>
     </div>
     <script src="script.js"></script>
