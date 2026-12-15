@@ -1,23 +1,36 @@
 const userRole = 'company';
+
+async function fetchLiveNews() {
+  const url = 'https://newsapi.org/v2/top-headlines?country=in&category=technology&pageSize=5&apiKey=YOUR_API_KEY';
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    if (data.articles) {
+      const tickerText = data.articles.map(article => article.title).join(' | ');
+      const ticker = document.getElementById('news-ticker');
+      if (ticker) ticker.innerText = tickerText;
+    }
+  } catch (error) {
+    console.error('Error fetching news:', error);
+  }
+}
+
+const groups = [
+  { name: 'Security Audit', members: '2000 million members' },
+  { name: 'Privacy Circle', members: '5000 million members' }
+];
+
+const posts = [
+  { author: 'Sibigi nair', content: 'Security audit passed.' },
+  { author: 'Priyanka nair', content: 'Loving the new privacy settings.' }
+];
+
 document.addEventListener('DOMContentLoaded', () => {
   fetchLiveNews();
 
-});
-document.addEventListener('DOMContentLoaded', () => {
   const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
- encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
-  personalFeedBtn.addEventListener('click', renderPersonalFeed); 
   const personalFeedBtn = document.getElementById('personalFeedBtn');
   const feedContent = document.getElementById('feedContent');
-  const groups =
-    { name: 'Security Audit', members: '2000 million members' },
-    { name: 'Privacy Circle', members: '5000 million members' }
-  ];
-
-  const posts = [
-    { author: 'Sibigi mani nair', content: 'Security audit passed.' },
-    { author: 'Priyanka nair', content: 'Loving the new privacy settings.' }
-  ];
 
   const renderEncryptedGroups = () => {
     const groupsHTML = groups.map(group => `
@@ -58,10 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (encryptedGroupsBtn) {
     encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
   }
+
   if (personalFeedBtn) {
     personalFeedBtn.addEventListener('click', renderPersonalFeed);
   }
 
   renderPersonalFeed();
 });
-followCompany = () => { localStorage.setItem('companyFollowed', 'true'); renderPersonalFeed(); };
+
+const followCompany = () => {
+  localStorage.setItem('companyFollowed', 'true');
+};
