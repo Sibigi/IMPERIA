@@ -26,11 +26,14 @@ function handleAuth(event, type) {
       alert('कृपया 12 अंकों का वैध आधार नंबर दर्ज करें।');
       return;
     }
+const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { 'size': 'invisible' });
 
-    // Trigger OTP simulation/sending
-    if (confirm('क्या आप ' + phone + ' पर ओटीपी भेजना चाहते हैं?')) {
-      alert('ओटीपी भेज दिया गया है!');
-      const otp = prompt('कृपया प्राप्त 4 अंकों का ओटीपी दर्ज करें:');
-      if (otp && otp.length === 4) {
-        if (username) {
-          document.getElementById('displayName').textContent—
+signInWithPhoneNumber(auth, phone, recaptchaVerifier)
+  .then((confirmationResult) => {
+    // ओटीपी मिलने पर इसे चलाएँ:
+    // return confirmationResult.confirm(code);
+  })
+  .catch((error) => {
+    // एरर हैंडलिंग
+  });
+const code = prompt('OTP डालें:'); confirmationResult.confirm(code); 
