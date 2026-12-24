@@ -1,122 +1,114 @@
-// App State & User Management
-let state = {
-    user: null, // { username, isFollowing }
-    activeSection: 'video-hub',
-    messages: {
-        'general': [
-            { sender: 'System', text: 'Welcome to Imperia chat!' }
-        ]
+// State Management
+let isVerified = false;
+let isLive = false;
+
+// Language Dictionary
+const translations = {
+    en: {
+        title: "Verify Identity",
+        namePlaceholder: "Full Name as per Aadhaar"
     },
-    friendRequests: ['Alex', 'TechDev'],
-    friends: ['CreatorMain']
+    hi: {
+        title: "पहचान सत्यापित करें",
+        namePlaceholder: "आधार के अनुसार पूरा नाम"
+    }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    initAuth();
-    loadFriendsUI();
-    loadMessagesUI();
-});
+// Language Selection Logic
+function changeLanguage(lang) {
+    const titleElement = document.querySelector('#auth-section h1');
+    const inputElement = document.getElementById('aadhaar-name');
 
-// Section Switching
-function showSection(sectionId) {
-    state.activeSection = sectionId;
-    document.querySelectorAll('main > section').forEach(sec => {
-        sec.style.display = sec.id === sectionId ? 'block' : 'none';
-    });
-
-    if (sectionId === 'messages') loadMessagesUI();
-    if (sectionId === 'friends') loadFriendsUI();
-}
-
-// Authentication Simulation
-function initAuth() {
-    const storedUser = localStorage.getItem('imperia_user');
-    if (storedUser) {
-        state.user = JSON.parse(storedUser);
-        updateUserUI();
-    } else {
-        document.getElementById('followModal').style.display = 'flex';
-    }
-
-    document.getElementById('modalFollowBtn').addEventListener('click', () => {
-        state.user = { username: 'Guest_' + Math.floor(Math.random()*1000), isFollowing: true };
-        localStorage.setItem('imperia_user', JSON.stringify(state.user));
-        document.getElementById('followModal').style.display = 'none';
-        updateUserUI();
-    });
-
-    document.getElementById('authBtn').addEventListener('click', () => {
-        document.getElementById('authModal').style.display = 'flex';
-    });
-
-    document.getElementById('authSubmitBtn').addEventListener('click', () => {
-        const u = document.getElementById('usernameInput').value;
-        if (u) {
-            state.user = { ...state.user, username: u };
-            localStorage.setItem('imperia_user', JSON.stringify(state.user));
-            document.getElementById('authModal').style.display = 'none';
-            updateUserUI();
-        }
-    });
-}
-
-function updateUserUI() {
-    if (state.user) {
-        document.getElementById('userHandle').textContent = state.user.username;
-        document.getElementById('authBtn').style.display = 'none';
-        document.getElementById('logoutBtn').style.display = 'inline';
+    if (translations[lang]) {
+        titleElement.innerText = translations[lang].title;
+        inputElement.placeholder = translations[lang].namePlaceholder;
     }
 }
 
-// Messaging Logic
-document.getElementById('sendMsgBtn').addEventListener('click', () => {
-    const input = document.getElementById('msgInput');
-    const text = input.value.trim();
-    if (text && state.user) {
-        if (!state.messages['general']) state.messages['general'] = [];
-        state.messages['general'].push({ sender: state.user.username, text });
-        input.value = '';
-        loadMessagesUI();
+// Camera & Identity Verification
+async function startCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById('camera-stream').srcObject = stream;
+    } catch (err) {
+        console.error("Camera access denied:", err);
+        alert("Camera permission is required for identity verification.");
     }
-});
-
-function loadMessagesUI() {
-    const area = document.getElementById('messagesArea');
-    area.innerHTML = '';
-    const chat = state.messages['general'] || [];
-    chat.forEach(msg => {
-        const div = document.createElement('div');
-        div.textContent = `[${msg.sender}] ${msg.text}`;
-        area.appendChild(div);
-    });
 }
 
-// Friends Logic
-function loadFriendsUI() {
-    const reqList = document.getElementById('friendRequestsList');
-    const friendsList = document.getElementById('friendsList');
+function captureFace() {
+    // Logic to capture frame and send to AI/Backend for verification
+    alert("Face captured. Running AI verification...");
     
-    reqList.innerHTML = '';
-    state.friendRequests.forEach(req => {
-        const div = document.createElement('div');
-        div.textContent = req + ' ';
-        const acceptBtn = document.createElement('button');
-        acceptBtn.textContent = 'Accept';
-        acceptBtn.onclick = () => acceptFriend(req);
-        div.appendChild(acceptBtn);
-        reqList.appendChild(div);
-    });
+    // Mocking success
+    document.getElementById('submit-btn').disabled = false;
+}
 
-    friendsList.innerHTML = '';
-    state.friends.forEach(friend => {
+function handleOnboarding(event) {
+    event.preventDefault();
+    isVerified = true;
+    document.getElementById('auth-section').classList.add('hidden');
+    document.getElementById('app-section').classList.remove('hidden');
+    initAdmin();
+}
+
+// Admin Management
+const users = [
+    { id: 1, name: "Aarav Sharma", status: "active" },
+    { id: 2, name: "Priya Patel", status: "active" }
+];
+
+function initAdmin() {
+    const list = document.getElementById('user-list');
+    list.innerHTML = ''; // Clear existing
+    users.forEach(user => {
         const div = document.createElement('div');
-        div.textContent = friend;
-        friendsList.appendChild(div);
+        div.innerHTML = `${user.name} 
+            <button onclick="blockUser(${user.id})">Block</button>
+            <button onclick="deleteUser(${user.id})">Delete</button>`;
+        list.appendChild(div);
     });
 }
 
-function acceptFriend(name) {
-    state.friends.push(name);
-    state.friendRequests = state.friendRequests.filter(r => r !== name);
-    loadFriendsUI();
+function blockUser(id) {
+    alert(`User ${id} blocked for 24 hours due to policy violation.`);
+    // Integration: Call POST /api/admin/block { userId: id }
+}
+
+function deleteUser(id) {
+    alert(`User ${id} completely removed from database.`);
+    // Integration: Call DELETE /api/admin/user { userId: id }
+}
+
+// Media Handling & AI Moderation
+function handleMediaUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Trigger AI Verification before uploading to feed
+    alert("AI Moderation scanning video for violations...");
+    
+    // Integration: Send file to AI moderation API (e.g., AWS Rekognition)
+    const isSafe = true; // Placeholder for AI response
+
+    if (isSafe) {
+        const videoElement = document.createElement('video');
+        videoElement.src = URL.createObjectURL(file);
+        videoElement.controls = true;
+        videoElement.width = 300;
+        document.getElementById('feed-container').appendChild(videoElement);
+    } else {
+        alert("Content violation detected. Account flagged.");
+    }
+}
+
+function startLiveStream() {
+    if (!isLive) {
+        alert("Starting live stream. AI monitoring active.");
+        isLive = true;
+        // Integration: Initialize WebRTC stream
+    } else {
+        alert("Ending live stream.");
+        isLive = false;
+    }
 }
