@@ -1,79 +1,55 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.querySelector('#login-form');
-    const signupForm = document.querySelector('#signup-form');
-    const authSection = document.querySelector('#auth-section');
-    const appSection = document.querySelector('#app-section');
+let isSignupMode = false;
+let isAuthenticated = false;
 
-    if (localStorage.getItem('user')) {
-        authSection.classList.add('hidden');
-        appSection.classList.remove('hidden');
-    }
-signupForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.querySelector('#signup-name').value;
-    const phone = document.querySelector('#signup-mobile').value;
-    const dob = document.querySelector('#signup-dob').value;
-    const aadhaar = document.querySelector('#signup-aadhaar').value;
-    const user = document.querySelector('#username').value;
-    const pass = document.querySelector('#password').value;
-
-    const users = JSON.parse(localStorage.getItem('users')) || {};
-    users[user] = pass;
-    localStorage.setItem('users', JSON.stringify(users));
-
-    alert('खाता बन गया। अब लॉग-इन करें!');
-    signupForm.reset();
-    document.getElementById('login-form').classList.remove('hidden');
-    document.getElementById('signup-form').classList.add('hidden');
-});
-
-
-        document.getElementById('login-form').classList.remove('hidden');
-        document.getElementById('signup-form').classList.add('hidden');
-    });
-
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const user = document.querySelector('#login-user').value;
-        const pass = document.querySelector('#login-pass').value;
-
-        const users = JSON.parse(localStorage.getItem('users')) || {};
-
-        if (users[user] && users[user] === pass) {
-            localStorage.setItem('user', user);
-            authSection.classList.add('hidden');
-            appSection.classList.remove('hidden');
-            alert('लॉग-इन सफल!');
-            setupP2P();
-        } else {
-            alert('गलत यूज़र या पासवर्ड।');
-        }
-    });
-});
-
-async function setupCrypto() {
-    return await window.crypto.subtle.generateKey(
-        { name: "AES-GCM", length: 256 },
-        true,
-        ["encrypt", "decrypt"]
-    );
+function toggleAuthMode() {
+    isSignupMode = !isSignupMode;
+    document.getElementById('login-form').classList.toggle('hidden', isSignupMode);
+    document.getElementById('signup-form').classList.toggle('hidden', !isSignupMode);
+    document.getElementById('authSubtitle').textContent = isSignupMode
+        ? 'Create a new account to join IMPERIA.'
+        : 'Welcome to IMPERIA Festive Edition. Log in to continue.';
+    document.getElementById('switchBtn').textContent = isSignupMode
+        ? 'Already have an account? Log In'
+        : "Don't have an account? Sign Up";
 }
 
-let peerConnection;
-function setupP2P() {
-    const configuration = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-    peerConnection = new RTCPeerConnection(configuration);
+function handleAuth(event, type) {
+    event.preventDefault();
+    if (type === 'signup') {
+        const username = document.getElementById('signup-username').value.trim();
+        if (username) {
+            document.getElementById('displayName').textContent = username;
+        }
+    } else {
+        const emailOrUser = document.getElementById('login-email').value.trim();
+        if (emailOrUser) {
+            document.getElementById('displayName').textContent = emailOrUser.split('@')[0];
+        }
+    }
+    isAuthenticated = true;
+    updateView();
+}
 
-    peerConnection.ondatachannel = (event) => {
-        const channel = event.channel;
-        channel.onmessage = (e) => console.log("Received P2P:", e.data);
-    };
-}const logoutBtn = document.querySelector('#logout-btn');
+function showProfile(event) {
+    event.preventDefault();
+    document.getElementById('profileSection').classList.remove('hidden');
+    document.querySelector('.feed-grid').classList.add('hidden');
+}
 
-logoutBtn.addEventListener('click', () => {
-    localStorage.removeItem('user');
-    authSection.classList.remove('hidden');
-    appSection.classList.add('hidden');
-});
+function showFeed(event) {
+    event.preventDefault();
+    document.getElementById('profileSection').classList.add('hidden');
+    document.querySelector('.feed-grid').classList.remove('hidden');
+}
 
+function logout() {
+    isAuthenticated = false;
+    document.getElementById('displayName').textContent = 'Sibigi Mani Nair';
+    updateView();
+}
 
+function updateView() {
+    document.getElementById('auth-section').classList.toggle('hidden', isAuthenticated);
+    document.getElementById('app-content').classList.toggle('hidden', !isAuthenticated);
+    document.getElementById('logoutBtn').classList.toggle('hidden', !isAuthenticated);
+}
