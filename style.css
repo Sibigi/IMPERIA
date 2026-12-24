@@ -1,43 +1,93 @@
-/* IMPERIA Theme &amp; Layout Styles */
+IMPERIA - South Indian Theme style.css
+​/* IMPERIA - South Indian Theme Stylesheet */
 :root {
-  --bg-ivory: #FFFFF0;
-  --text-main: #2C2C2C;
-  --color-gold: #D4AF37;
-  --color-green: #1B4D3E;
-  --radius-square: 0px;
+--primary-color: #8B0000;
+--secondary-color: #FFBF00;
+--accent-color: #006400;
+--bg-color: #FFF8E7;
+--text-color: #2C221E;
+--font-heading: 'Cinzel', 'Playfair Display', serif;
+--font-body: 'Lora', 'Georgia', serif;
 }
-
-body.theme-ivory {
-  background-color: var(--bg-ivory);
-  color: var(--text-main);
+​body {
+background-color: var(--bg-color);
+color: var(--text-color);
+font-family: var(--font-body);
+margin: 0;
+padding: 0;
+line-height: 1.6;
 }
-
-body.theme-kasavu-gold {
-  background-color: var(--color-gold);
-  color: #FFFFFF;
+​header {
+background-color: var(--primary-color);
+color: var(--secondary-color);
+padding: 2rem;
+text-align: center;
+border-bottom: 4px solid var(--secondary-color);
 }
-
-body.theme-temple-green {
-  background-color: var(--color-green);
-  color: #FFFFFF;
+​header h1 {
+font-family: var(--font-heading);
+font-size: 2.5rem;
+margin: 0;
+letter-spacing: 2px;
+text-transform: uppercase;
 }
-
-.story-container, .story-card {
-  border-radius: var(--radius-square) !important;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
+​nav {
+display: flex;
+justify-content: center;
+gap: 2rem;
+background-color: var(--text-color);
+padding: 1.
+background-color: var(--text-color);
+padding: 1rem;
 }
-
-.btn-gold {
-  background-color: var(--color-gold);
-  color: #000;
-  border: none;
-  border-radius: var(--radius-square);
+​nav a {
+color: var(--bg-color);
+text-decoration: none;
+font-family: var(--font-heading);
+font-weight: bold;
 }
-
-.btn-green {
-  background-color: var(--color-green);
-  color: #FFF;
-  border: none;
-  border-radius: var(--radius-square);
+​nav a:hover {
+color: var(--secondary-color);
+}
+​.container {
+max-width: 1200px;
+margin: 2rem auto;
+padding: 0 1rem;
+}
+​.card {
+background-color: #FFFFFF;
+border: 2px solid var(--secondary-color);
+border-radius: 8px;
+padding: 2rem;
+margin-bottom: 2rem;
+box-shadow: 0 4px 12px rgba(139, 0, 0, 0.1);
+}
+​.card h2 {
+font-family: var(--font-heading);
+color: var(--primary-color);
+border-bottom: 2px solid var(--accent-color);
+padding-bottom: 0.5rem;
+margin-top: 0;
+}
+​.btn-primary {
+background-color: var(--primary-color);
+color: var(--secondary-color);
+font-family: var(--font-heading);
+border: 2px solid var(--secondary-color);
+padding: 0.75rem 1.5rem;
+font-size: 1rem;
+cursor: pointer;
+border-radius: 4px;
+}
+​.btn-primary:hover {
+background-color: var(--secondary-color);
+color: var(--primary-color);
+}
+​footer {
+background-color: var(--primary-color);
+color: var(--secondary-color);
+text-align: center;
+padding: 1.5rem;
+font-family: var(--font-heading);
+border-top: 4px solid var(--secondary-color);
 }
