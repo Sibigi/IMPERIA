@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperia Dashboard</title>
+    <title>Imperia - Sibigi Mani Nair</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="app-container">
         <!-- Header -->
         <header id="main-header">
-            <h1> Imperia</h1>
-            
+            <h1>Imperia</h1>
+            <div id="user-info">
+                <span>Welcome, Sibigi Mani Nair</span>
+            </div>
             <div id="auth-controls">
                 <button id="loginBtn">Login</button>
                 <button id="logoutBtn" style="display:none;">Logout</button>
@@ -19,19 +21,21 @@
             </div>
         </header>
 
-
         <!-- Sidebar -->
         <aside id="sidebar">
             <nav>
                 <ul>
                     <li><button id="feedBtn">Social Feed</button></li>
                     <li><button id="videoBtn">Video Hub</button></li>
+                    <li><button id="shortsBtn">Shorts Feed</button></li>
+                    <li><button id="pollsBtn">Interactive Polls</button></li>
+                    <li><button id="groupsBtn">Community Groups</button></li>
                     <li><button id="analyticsBtn">Analytics</button></li>
                 </ul>
             </nav>
         </aside>
 
-        <!--
+        <!-- Main Content Area -->
         <main id="main-content">
             <!-- Auth Section -->
             <section id="auth-section">
@@ -46,6 +50,30 @@
                 </div>
                 <div id="video-feed">
                     <!-- Video items -->
+                </div>
+            </section>
+
+            <!-- Shorts Feed Section -->
+            <section id="shorts-section" style="display:none;">
+                <h2>Shorts Feed</h2>
+                <div id="shorts-container">
+                    <!-- Short-form video reels -->
+                </div>
+            </section>
+
+            <!-- Interactive Polls Section -->
+            <section id="polls-section" style="display:none;">
+                <h2>Interactive Polls</h2>
+                <div id="polls-container">
+                    <!-- Active polls -->
+                </div>
+            </section>
+
+            <!-- Community Groups Section -->
+            <section id="groups-section" style="display:none;">
+                <h2>Community Groups</h2>
+                <div id="groups-container">
+                    <!-- User groups -->
                 </div>
             </section>
 
