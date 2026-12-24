@@ -197,3 +197,186 @@ function deleteAccount() {
         showScreen('auth-section');
     }
 }
+// IMPERIA - User Fetching, Friend Requests & Blocking (Firebase Firestore)
+// Requires Firebase Auth + Firestore SDKs loaded in index.html.
+
+function getCurrentUid() {
+    if (typeof firebase !== 'undefined' && firebase.auth().currentUser) {
+        return firebase.auth().currentUser.uid;
+    }
+    try {
+        const saved = JSON.parse(localStorage.getItem('imperia_user') || 'null');
+        return saved && saved.uid ? saved.uid : null;
+    } catch {
+        return null;
+    }
+}
+
+function getDb() {
+    if (typeof firebase === 'undefined' || !firebase.firestore) {
+        throw new Error('Firebase Firestore is not loaded.');
+    }
+    return firebase.firestore();
+}
+
+// 1. Fetch users (excludes current user and blocked users)
+async function fetchUsers(searchQuery = '') {
+    const myUid = getCurrentUid();
+    if (!myUid) throw new Error('User is not logged in.');
+
+    const db = getDb();
+    const myDoc = await db.collection('users').doc(myUid).get();
+    const myData = myDoc.exists ? myDoc.data() : {};
+    const blocked = new Set(myData.blockedUsers || []);
+    
+    const friends = new Set(myData.friends || []);
+
+    const snapshot = await db.collection('users').get();
+    const query = searchQuery.trim().toLowerCase();
+
+    return snapshot.docs
+        .filter((doc) => doc.id !== myUid && !blocked.has(doc.id))
+        .map((doc) => ({ uid: doc.id, …doc.data() }))
+        .filter((user) => {
+            if ((user.blockedUsers || []).includes(myUid)) return false;
+            if (!query) return true;
+            const name = (user.name || user.fullName || '').toLowerCase();
+            const username = (user.username || '').toLowerCase();
+            return name.includes(query) || username.includes(query);
+        })
+        .map((user) => ({
+            uid: user.uid,
+            name: user.name || user.fullName || 'IMPERIA User',
+            username: user.username || '',
+            isFriend: friends.has(user.uid)
+        }));
+}
+
+// 2. Send a friend request
+async function sendFriendRequest(targetUid) {
+    const myUid = getCurrentUid();
+    if (!myUid) throw new Error('User is not logged in.');
+    if (!targetUid || targetUid === myUid) throw new Error('Invalid recipient.');
+
+    const db = getDb();
+
+    // Check block status
+    const [myDoc, targetDoc] = await Promise.all([
+        db.collection('users').doc(myUid).get(),
+        db.collection('users').doc(targetUid).get()
+    ]);
+    const myBlocked = (myDoc.exists && myDoc.data().blockedUsers) || [];
+    const targetBlocked = (targetDoc.exists && targetDoc.data().blockedUsers) || [];
+
+    if (myBlocked.includes(targetUid) || targetBlocked.includes(myUid)) {
+        throw new Error('Cannot send friend request to this user.');
+    }
+
+    // Prevent duplicate pending requests
+    const existing = await db.collection('friendRequests')
+        .where('fromUid', '==', myUid)
+        .where('toUid', '==', targetUid)
+        .where('status', '==', 'pending')
+        .get();
+
+    if (!existing.empty) {
+        return { alreadySent: true, id: existing.docs[0].id };
+    }
+
+    const ref = await db.collection('friendRequests').add({
+        fromUid: myUid,
+        toUid: targetUid,
+        status: 'pending',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    return { id: ref.id, status: 'pending' };
+}
+
+// 3. Fetch incoming pending friend requests
+async function fetchFriendRequests() {
+    const myUid = getCurrentUid();
+    if (!myUid) throw new Error('User is not logged in.');
+
+    const db = getDb();
+    const snapshot = await db.collection('friendRequests')
+        .where('toUid', '==', myUid)
+        .where('status', '==', 'pending')
+        .get();
+
+    return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+}
+
+// 4. Accept a friend request
+async function acceptFriendRequest(requestId, fromUid) {
+    const myUid = getCurrentUid();
+    if (!myUid) throw new Error('User is not logged in.');
+
+    const db = getDb();
+    const batch = db.batch();
+
+    const reqRef = db.collection('friendRequests').doc(requestId);
+    batch.update(reqRef, {
+        status: 'accepted',
+        respondedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    const myRef = db.collection('users').doc(myUid);
+    const senderRef = db.collection('users').doc(fromUid);
+
+    batch.set(myRef, {
+        friends: firebase.firestore.FieldValue.arrayUnion(fromUid)
+    }, { merge: true });
+
+    batch.set(senderRef, {
+        friends: firebase.firestore.FieldValue.arrayUnion(myUid)
+    }, { merge: true });
+
+    await batch.commit();
+
+    return { status: 'accepted', friendUid: fromUid };
+}
+
+// 5. Block a user (also removes friendship and pending requests)
+async function blockUser(targetUid) {
+    const myUid = getCurrentUid();
+    if (!myUid) throw new Error('User is not logged in.');
+    if (!targetUid || targetUid === myUid) throw new Error('Invalid user.');
+
+    const db = getDb();
+    const batch = db.batch();
+
+    const myRef = db.collection('users').doc(myUid);
+    const targetRef = db.collection('users').doc(targetUid);
+
+    batch.set(myRef, {
+        blockedUsers: firebase.firestore.FieldValue.arrayUnion(targetUid),
+        friends: firebase.firestore.FieldValue.arrayRemove(targetUid)
+    }, { merge: true });
+
+    batch.set(targetRef, {
+        friends: firebase.firestore.FieldValue.arrayRemove(myUid)
+    }, { merge: true });
+
+    // Remove any pending friend requests in either direction
+    const [sent, received] = await Promise.all([
+        db.collection('friendRequests')
+            .where('fromUid', '==', myUid)
+            .where('toUid', '==', targetUid)
+            .where('status', '==', 'pending')
+            .get(),
+        db.collection('friendRequests')
+            .where('fromUid', '==', targetUid)
+            .where('toUid', '==', myUid)
+            .where('status', '==', 'pending')
+            .get()
+    ]);
+
+    sent.docs.forEach((doc) => batch.delete(doc.ref));
+    received.docs.forEach((doc) => batch.delete(doc.ref));
+
+    await batch.commit();
+
+    return { status: 'blocked', blockedUid: targetUid };
+}
+
