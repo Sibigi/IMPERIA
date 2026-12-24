@@ -3,120 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperia - Social Platform</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Global Identity Platform</title>
+    <style>
+        .hidden { display: none; }
+        body { font-family: sans-serif; margin: 20px; }
+        .dashboard-grid { display: flex; gap: 20px; }
+        .user-list { width: 30%; border: 1px solid #ccc; padding: 10px; }
+    </style>
 </head>
 <body>
 
-    <!-- Follow Modal -->
-    <div id="followModal" class="modal">
-        <div class="modal-content">
-            <h2>Welcome to Imperia</h2>
-            <p>Please follow <strong>Sibigi Mani Nair</strong> to continue accessing the platform.</p>
-            <button id="modalFollowBtn">Follow Creator</button>
-        </div>
-    </div>
+    <!-- Language Selection -->
+    <header>
+        <select id="language-select" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <!-- Add remaining languages -->
+        </select>
+    </header>
 
-    <!-- Auth Modal -->
-    <div id="authModal" class="modal" style="display: none;">
-        <div class="modal-content">
-            <h2 id="authTitle">Login</h2>
-            <input type="text" id="usernameInput" placeholder="Username">
-            <input type="password" id="passwordInput" placeholder="Password">
-            <button id="authSubmitBtn">Submit</button>
-            <p id="toggleAuthText">Don't have an account? <span id="toggleAuthMode" style="color: blue; cursor: pointer;">Register</span></p>
-        </div>
-    </div>
+    <!-- Onboarding / Auth Section -->
+    <section id="auth-section">
+        <h1>Verify Identity</h1>
+        <form id="onboarding-form" onsubmit="handleOnboarding(event)">
+            <input type="text" id="aadhaar-name" placeholder="Full Name as per Aadhaar" required><br><br>
+            <video id="camera-stream" width="320" height="240" autoplay></video><br>
+            <button type="button" onclick="startCamera()">Start Camera</button>
+            <button type="button" onclick="captureFace()">Verify Face</button><br><br>
+            <button type="submit" id="submit-btn" disabled>Complete Verification</button>
+        </form>
+    </section>
 
-    <!-- App Container -->
-    <div id="app-container">
-        <!-- Sidebar -->
-        <aside>
-            <div class="user-profile">
-                <span id="userHandle">Guest</span>
-                <button id="authBtn">Login</button>
-                <button id="logoutBtn" style="display: none;">Logout</button>
+    <!-- Main App Section (Hidden until verified) -->
+    <section id="app-section" class="hidden">
+        <!-- Admin Dashboard -->
+        <div id="admin-panel">
+            <h2>Admin Dashboard</h2>
+            <div class="user-list" id="user-list">
+                <h3>Registered Users</h3>
+                <!-- Populated via JS -->
             </div>
-            <nav>
-                <ul>
-                    <li onclick="showSection('video-hub')">Video Hub</li>
-                    <li onclick="showSection('shorts-feed')">Shorts</li>
-                    <li onclick="showSection('poll-section')">Polls</li>
-                    <li onclick="showSection('community-groups')">Communities</li>
-                    <li onclick="showSection('social-feed')">Feed</li>
-                    <li onclick="showSection('messages')">Messages</li>
-                    <li onclick="showSection('friends')">Friends</li>
-                </ul>
-            </nav>
-        </aside>
+        </div>
 
-        <!-- Main Content -->
-        <main>
-            <!-- Video Hub -->
-            <section id="video-hub">
-                <h2>Video Hub</h2>
-                <div class="video-grid">
-                    <div class="video-card">Video 1</div>
-                    <div class="video-card">Video 2</div>
-                </div>
-            </section>
+        <!-- Feed & Live Section -->
+        <div id="content-feed">
+            <h2>Live Feed</h2>
+            <button onclick="startLiveStream()">Go Live</button>
+            <input type="file" id="media-upload" accept="video/*" onchange="handleMediaUpload(event)">
+            <div id="feed-container"></div>
+        </div>
+    </section>
 
-            <!-- Shorts -->
-            <section id="shorts-feed" style="display: none;">
-                <h2>Shorts</h2>
-                <div class="shorts-container">Shorts feed placeholder</div>
-            </section>
+    <script>
+        // State Management
+        let isVerified = false;
+        let isLive = false;
 
-            <!-- Polls -->
-            <section id="poll-section" style="display: none;">
-                <h2>Polls</h2>
-                <div class="poll-card">Community Poll placeholder</div>
-            </section>
+        // Language Dictionary Placeholder
+        const translations = {
+            en: { title: "Verify Identity", namePlaceholder: "Full Name as per Aadhaar" },
+            hi: { title: "पहचान सत्यापित करें", namePlaceholder: "आधार के अनुसार पूरा नाम" }
+        };
 
-            <!-- Community Groups -->
-            <section id="community-groups" style="display: none;">
-                <h2>Community Groups</h2>
-                <div class="groups-list">Groups placeholder</div>
-            </section>
+        function changeLanguage(lang) {
+            document.querySelector('#auth-section h1').innerText = translations[lang].title;
+            document.getElementById('aadhaar-name').placeholder = translations[lang].namePlaceholder;
+        }
 
-            <!-- Social Feed -->
-            <section id="social-feed" style="display: none;">
-                <h2>Social Feed</h2>
-                <div class="post-creator">
-                    <textarea placeholder="What's happening?"></textarea>
-                    <button>Post</button>
-                </div>
-                <div class="posts-container">Posts placeholder</div>
-            </section>
+        // Camera & Identity Verification
+        async function startCamera() {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            document.getElementById('camera-stream').srcObject = stream;
+        }
 
-            <!-- New: Messages -->
-            <section id="messages" style="display: none;">
-                <h2>Messages</h2>
-                <div class="chat-wrapper">
-                    <div class="chat-list" id="chatList"></div>
-                    <div class="chat-window" id="chatWindow">
-                        <div class="messages-area" id="messagesArea"></div>
-                        <div class="message-input-area">
-                            <input type="text" id="msgInput" placeholder="Type a message...">
-                            <button id="sendMsgBtn">Send</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        function captureFace() {
+            // Logic to capture frame and send to AI/Backend for verification
+            alert("Face captured. Running AI verification...");
+            // Mocking success
+            document.getElementById('submit-btn').disabled = false;
+        }
 
-            <!-- New: Friends -->
-            <section id="friends" style="display: none;">
-                <h2>Friends</h2>
-                <div class="friends-section">
-                    <h3>Friend Requests</h3>
-                    <div id="friendRequestsList">No pending requests</div>
-                    <h3>My Friends</h3>
-                    <div id="friendsList">Loading friends...</div>
-                </div>
-            </section>
-        </main>
-    </div>
+        function handleOnboarding(event) {
+            event.preventDefault();
+            isVerified = true;
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('app-section').classList.remove('hidden');
+            initAdmin();
+        }
 
-    <script src="script.js"></script>
+        // Admin Management
+        const users = [
+            { id: 1, name: "Aarav Sharma", status: "active" },
+            { id: 2, name: "Priya Patel", status: "active" }
+        ];
+
+        function initAdmin() {
+            const list = document.getElementById('user-list');
+            users.forEach(user => {
+                const div = document.createElement('div');
+                div.innerHTML = `${user.name} 
+                    <button onclick="blockUser(${user.id})">Block</button>
+                    <button onclick="deleteUser(${user.id})">Delete</button>`;
+                list.appendChild(div);
+            });
+        }
+
+        function blockUser(id) {
+            alert(`User ${id} blocked for 24 hours due to policy violation.`);
+        }
+
+        function deleteUser(id) {
+            alert(`User ${id} completely removed from database.`);
+        }
+
+        // Media Handling & AI Moderation
+        function handleMediaUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Trigger AI Verification before uploading to feed
+            alert("AI Moderation scanning video for violations...");
+            
+            // Mock check
+            const isSafe = true; 
+            if (isSafe) {
+                const videoElement = document.createElement('video');
+                videoElement.src = URL.createObjectURL(file);
+                videoElement.controls = true;
+                videoElement.width = 300;
+                document.getElementById('feed-container').appendChild(videoElement);
+            } else {
+                alert("Content violation detected. Account flagged.");
+            }
+        }
+
+        function startLiveStream() {
+            if (!isLive) {
+                alert("Starting live stream. AI monitoring active.");
+                isLive = true;
+            } else {
+                alert("Ending live stream.");
+                isLive = false;
+            }
+        }
+    </script>
 </body>
 </html>
