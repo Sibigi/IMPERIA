@@ -2,54 +2,35 @@ let isSignupMode = false;
 let isAuthenticated = false;
 
 function toggleAuthMode() {
-    isSignupMode = !isSignupMode;
-    document.getElementById('login-form').classList.toggle('hidden', isSignupMode);
-    document.getElementById('signup-form').classList.toggle('hidden', !isSignupMode);
-    document.getElementById('authSubtitle').textContent = isSignupMode
-        ? 'Create a new account to join IMPERIA.'
-        : 'Welcome to IMPERIA Festive Edition. Log in to continue.';
-    document.getElementById('switchBtn').textContent = isSignupMode
-        ? 'Already have an account? Log In'
-        : "Don't have an account? Sign Up";
+  isSignupMode = !isSignupMode;
+  document.getElementById('login-form').classList.toggle('hidden', isSignupMode);
+  document.getElementById('signup-form').classList.toggle('hidden', !isSignupMode);
+  document.getElementById('authSubtitle').textContent = isSignupMode
+    ? 'Create a new account to join IMPERIA.'
+    : 'Welcome to IMPERIA. Please log in to continue.';
+  document.getElementById('switchBtn').textContent = isSignupMode
+    ? 'Already have an account? Log In'
+    : "Don't have an account? Sign Up";
 }
 
 function handleAuth(event, type) {
-    event.preventDefault();
-    if (type === 'signup') {
-        const username = document.getElementById('signup-username').value.trim();
-        if (username) {
-            document.getElementById('displayName').textContent = username;
-        }
-    } else {
-        const emailOrUser = document.getElementById('login-email').value.trim();
-        if (emailOrUser) {
-            document.getElementById('displayName').textContent = emailOrUser.split('@')[0];
-        }
+  event.preventDefault();
+  if (type === 'signup') {
+    const username = document.getElementById('signup-username').value.trim();
+    const aadhaar = document.getElementById('signup-aadhaar').value.trim();
+    const phone = document.getElementById('signup-phone').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+
+    // Validate Aadhaar (12 digits)
+    if (!/^d{12}$/.test(aadhaar)) {
+      alert('कृपया 12 अंकों का वैध आधार नंबर दर्ज करें।');
+      return;
     }
-    isAuthenticated = true;
-    updateView();
-}
 
-function showProfile(event) {
-    event.preventDefault();
-    document.getElementById('profileSection').classList.remove('hidden');
-    document.querySelector('.feed-grid').classList.add('hidden');
-}
-
-function showFeed(event) {
-    event.preventDefault();
-    document.getElementById('profileSection').classList.add('hidden');
-    document.querySelector('.feed-grid').classList.remove('hidden');
-}
-
-function logout() {
-    isAuthenticated = false;
-    document.getElementById('displayName').textContent = 'Sibigi Mani Nair';
-    updateView();
-}
-
-function updateView() {
-    document.getElementById('auth-section').classList.toggle('hidden', isAuthenticated);
-    document.getElementById('app-content').classList.toggle('hidden', !isAuthenticated);
-    document.getElementById('logoutBtn').classList.toggle('hidden', !isAuthenticated);
-}
+    // Trigger OTP simulation/sending
+    if (confirm('क्या आप ' + phone + ' पर ओटीपी भेजना चाहते हैं?')) {
+      alert('ओटीपी भेज दिया गया है!');
+      const otp = prompt('कृपया प्राप्त 4 अंकों का ओटीपी दर्ज करें:');
+      if (otp && otp.length === 4) {
+        if (username) {
+          document.getElementById('displayName').textContent—
