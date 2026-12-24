@@ -1,151 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIA - लॉग-इन</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    <header>
+        <select id="lang-select">
+            <option value="en">English</option>
+            <option value="hi" selected>हिन्दी</option>
+        </select>
+    </header>
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: #111827;
-  background-color: #f9fafb;
-  padding: 24px;
-}
+    <!-- ऑथेंटिकेशन सेक्शन -->
+    <section id="auth-section">
+        <h1 id="auth-title">लॉग-इन करें</h1>
 
-.hidden {
-  display: none !important;
-}
+        <!-- लॉग-इन फ़ॉर्म -->
+        <form id="login-form">
+            <input type="text" id="login-user" placeholder="यूज़रनेम या मोबाइल नंबर" required style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+            <input type="password" id="login-pass" placeholder="पासवर्ड" required style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
+            <button type="submit" id="login-btn" style="width:100%;">लॉग-इन करें</button>
+        </form>
 
-header {
-  margin-bottom: 24px;
-}
+        <p style="margin-top:20px; text-align:center;">
+            नया खाता बनाना चाहते हैं? <button type="button" onclick="document.getElementById('login-form').classList.toggle('hidden'); document.getElementById('signup-form').classList.toggle('hidden');" style="background:none; border:none; color:#2563eb; text-decoration:underline; cursor:pointer;">यहाँ साइन-अप करें</button>
+        </p>
 
-#lang-select {
-  padding: 8px 16px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
-  background-color: #ffffff;
-}
+        <!-- साइन-अप फ़ॉर्म (शुरुआत में छुपा हुआ) -->
+        <form id="signup-form" class="hidden" style="margin-top:20px;">
+            <input type="text" id="signup-name" placeholder="पूरा नाम" required style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+            <input type="text" id="signup-user" placeholder="यूज़रनेम" required style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+            <input type="password" id="signup-pass" placeholder="पासवर्ड" required style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
+            <button type="submit" id="signup-btn" style="width:100%;">खाता बनाएँ</button>
+        </form>
+    </section>
 
-#auth-section, #app-section {
-  max-width: 600px;
-  margin: 0 auto;
-  background: #ffffff;
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
+    <!-- मुख्य ऐप सेक्शन (लॉग-इन के बाद दिखाई देगा) -->
+    <section id="app-section" class="hidden">
+        <!-- आपका मौजूदा डैशबोर्ड, कैमरा और फीड कोड यहाँ रहेगा -->
+    </section>
 
-video#camera-preview {
-  width: 100%;
-  max-width: 100%;
-  border-radius: 8px;
-  background: #000;
-  display: block;
-  margin-bottom: 20px;
-}
-
-button {
-  padding: 12px 24px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  transition: background-color 0.2s, transform 0.1s;
-}
-
-button:hover {
-  background-color: #1d4ed8;
-}
-
-button:active {
-  transform: translateY(1px);
-}
-
-button:disabled {
-  background-color: #9ca3af;
-  cursor: not-allowed;
-}
-
-#status-message {
-  padding: 12px 16px;
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border-radius: 6px;
-  border: 1px solid #bae6fd;
-  margin-bottom: 20px;
-  display: none;
-  font-size: 14px;
-}
-
-#admin-section {
-  margin-top: 48px;
-  border-top: 1px solid #e5e7eb;
-  padding-top: 32px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 16px;
-  background: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-th, td {
-  text-align: left;
-  padding: 16px;
-  border-bottom: 1px solid #f3f4f6;
-  font-size: 14px;
-}
-
-th {
-  background-color: #f8fafc;
-  font-weight: 600;
-  color: #374151;
-}
-
-.badge-active {
-  color: #047857;
-  background-color: #d1fae5;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-weight: 500;
-  font-size: 12px;
-}
-
-.badge-flagged {
-  color: #b45309;
-  background-color: #fef3c7;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-weight: 500;
-  font-size: 12px;
-}
-
-#media-feed {
-  margin-top: 32px;
-}
-
-.media-item {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.media-item video, .media-item img {
-  width: 100%;
-  max-width: 100%;
-  border-radius: 8px;
-  margin-top: 12px;
-}
+    <script src="script.js"></script>
+</body>
+</html>
