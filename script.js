@@ -1,75 +1,126 @@
-const userRole = 'company';
+// User Auth & Account Management
+let currentUser = null;
 
-async function fetchLiveNews() {
-  const url = 'https://newsapi.org/v2/top-headlines?country=in&category=technology&pageSize=5&apiKey=d4a3e907d9ed41e7851dd3217d5123df';
-  try {
-    const response = await fetch(url);
-    const data = await response.json();
-    if (data.articles) {
-      const tickerText = data.articles.map(article => article.title).join(' | ');
-      const ticker = document.getElementById('news-ticker');
-      if (ticker) ticker.innerText = tickerText;
+const updateAuthUI = () => {
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+
+    if (currentUser) {
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        deleteAccountBtn.style.display = 'inline-block';
+    } else {
+        loginBtn.style.display = 'block';
+        logoutBtn.style.display = 'none';
+        deleteAccountBtn.style.display = 'none';
     }
-  } catch (error) {
-    console.error('Error fetching news:', error);
-  }
-}
+};
 
-const groups = [
-  { name: 'Security Audit', members: '2000 million members' },
-  { name: 'Privacy Circle', members: '5000 million members' }
+const handleLogin = () => {
+    // Simulate User Login
+    currentUser = {
+        id: 'user_' + Date.now(),
+        name: 'Alex Johnson',
+        role: 'creator'
+    };
+    alert('Logged in as ' + currentUser.name);
+    updateAuthUI();
+};
+
+const handleLogout = () => {
+    currentUser = null;
+    alert('Logged out.');
+    updateAuthUI();
+};
+
+const handleDeleteAccount = () => {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        currentUser = null;
+        alert('Account deleted.');
+        updateAuthUI();
+    }
+};
+
+// Video Hub Logic
+const videos = [
+    { id: 1, title: 'Imperia Overview', url: 'https://www.w3schools.com/html/mov_bbb.mp4' },
+    { id: 2, title: 'Data Workflow', url: 'https://www.w3schools.com/html/movie.mp4' }
 ];
 
-const posts = [
-  { author: 'Sibigi mani nair', content: 'Security audit passed.' },
-  { author: 'Priyanka nair', content: 'Loving the new privacy controls.' }
+const renderVideoHub = () => {
+    const videoFeed = document.getElementById('video-feed');
+    videoFeed.innerHTML = videos.map(v => `
+        <div class="video-item">
+            <h3>${v.title}</h3>
+            <video width="320" height="240" controls>
+                <source src="${v.url}" type="video/mp4">
+            </video>
+        </div>
+    `).join('');
+};
+
+// Social Feed Logic
+let posts = [
+    { author: 'Alex Johnson', content: 'Building the future with Imperia!' }
 ];
+
+const renderSocialFeed = () => {
+    const postsContainer = document.getElementById('posts-container');
+    postsContainer.innerHTML = posts.map(p => `
+        <div class="post">
+            <strong>${p.author}</strong>
+            <p>${p.content}</p>
+        </div>
+    `).join('');
+};
+
+const handleCreatePost = () => {
+    const postInput = document.getElementById('postInput');
+    const content = postInput.value.trim();
+    if (content && currentUser) {
+        posts.unshift({
+            author: currentUser.name,
+            content: content
+        });
+        postInput.value = '';
+        renderSocialFeed();
+    } else if (!currentUser) {
+        alert('Please log in to post.');
+    }
+};
+
+// Navigation Logic
+const setupNavigation = () => {
+    const feedSection = document.getElementById('feed-section');
+    const videoSection = document.getElementById('video-section');
+    const authSection = document.getElementById('auth-section');
+
+    document.getElementById('feedBtn').addEventListener('click', () => {
+        feedSection.style.display = 'block';
+        videoSection.style.display = 'none';
+        authSection.style.display = 'none';
+    });
+
+    document.getElementById('videoBtn').addEventListener('click', () => {
+        feedSection.style.display = 'none';
+        videoSection.style.display = 'block';
+        authSection.style.display = 'none';
+        renderVideoHub();
+    });
+
+    document.getElementById('analyticsBtn').addEventListener('click', () => {
+        alert('Analytics view linked to dashboard.');
+    });
+};
 
 document.addEventListener('DOMContentLoaded', () => {
-  fetchLiveNews();
-  const encryptedGroupsBtn = document.getElementById('encryptedGroupsBtn');
-  const personalFeedBtn = document.getElementById('personalFeedBtn');
-  const feedContent = document.getElementById('feedContent');
+    document.getElementById('loginBtn').addEventListener('click', handleLogin);
+    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+    document.getElementById('deleteAccountBtn').addEventListener('click', handleDeleteAccount);
+    document.getElementById('submitPostBtn').addEventListener('click', handleCreatePost);
 
-  const renderEncryptedGroups = () => {
-    const groupsHTML = groups.map(group => `
-      <div class="group-item">
-        <strong>${group.name}</strong>
-        <p>${group.members}</p>
-      </div>`).join('');
-
-    feedContent.innerHTML = `
-      <div class="content-box">
-        <h2>Encrypted Groups</h2>
-        ${groupsHTML}
-      </div>`;
-  };
-
-  const renderPersonalFeed = () => {
-    const postsHTML = posts.map(post => `
-      <div class="post">
-        <strong>${post.author}</strong>
-        <p>${post.content}</p>
-      </div>`).join('');
-
-    feedContent.innerHTML = `
-      <div class="content-box">
-        <h2>Personal Feed</h2>
-        <div class="posts-list">${postsHTML}</div>
-      </div>`;
-  };
-
-  if (encryptedGroupsBtn) {
-    encryptedGroupsBtn.addEventListener('click', renderEncryptedGroups);
-  }
-
-  if (personalFeedBtn) {
-    personalFeedBtn.addEventListener('click', renderPersonalFeed);
-  }
-
-  renderPersonalFeed();
+    setupNavigation();
+    updateAuthUI();
+    renderSocialFeed();
 });
-
-const followCompany = () => {
-  localStorage.setItem('companyFollowed', 'true');
-};
