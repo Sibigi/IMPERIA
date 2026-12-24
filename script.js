@@ -2,19 +2,22 @@
 
 // 1. Firebase Configuration Stub (Replace with your Firebase config)
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-};
+    apiKey:"AlzaSyDraFnDws-Ys3YFcGDb2 gU8SnJ62BSnGcs",
+    authDomain: " https://imperia-168ee.firebaseapp.com",
+    projectId: "Imperia-168ee",
+    storageBucket: "imperia-168ee.appspot.com",
+    messagingSenderId: "1005002535597",
+    appId:"1:1005002535597:web:cda7afa 73a66ec73fc0c24", }; measurementld: "G-75GDWCBZLY"
+
+ Initialize Firebase
+
+const app = initializeApp(firebaseConfig); const analytics = getAnalytics(app); </script>
 
 // Initialize Firebase services
 // (Assuming Firebase SDKs are included via script tags in index.html)
-// firebase.initializeApp(firebaseConfig);
-// const auth = firebase.auth();
-// const db = firebase.firestore();
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+ const db = firebase.firestore();
 
 // 2. Auth State Management & Navigation
 let currentUser = null;
