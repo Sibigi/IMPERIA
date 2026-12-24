@@ -1,284 +1,824 @@
 /* ==========================================================================
-   IMPERIA - Main Stylesheet (Dark & Gold Cinematic Theme)
+   IMPERIA — South Indian / Kerala Royal Heritage Theme
+   Complete, Production-Ready style.css
+   Features:
+   - Kerala Kasavu Gold, Temple Green &amp; Ivory Cream palette
+   - Multi-page Navigation &amp; Bottom Mobile Bar
+   - Authentication Pages (Login / Signup)
+   - Square Stories Strip (aspect-ratio: 1 / 1)
+   - Social Feed Cards (Like / Comment / Share / Save)
+   - Video Upload Modal &amp; Dropzone
+   - Live Streaming Layout &amp; Real-time Chat Panel
+   - Responsive Breakpoints (768px &amp; 1024px)
    ========================================================================== */
 
+/* 1. CSS Variables &amp; Design Tokens */
 :root {
-    --bg-dark: #09090d;
-    --surface-dark: rgba(20, 20, 28, 0.78);
-    --surface-border: rgba(212, 175, 55, 0.25);
-    --gold-primary: #d4af37;
-    --gold-light: #f3e5ab;
-    --gold-glow: rgba(212, 175, 55, 0.45);
-    --text-primary: #ffffff;
-    --text-secondary: #a1a1aa;
+  --kasavu-gold: #d4af37;
+  --kasavu-gold-light: #f0d878;
+  --kasavu-gold-dark: #a6821c;
+  --temple-green: #0b3d2e;
+  --temple-green-deep: #0f2d26;
+  --temple-green-light: #165c47;
+  --ivory-cream: #faf6ee;
+  --ivory-surface: #ffffff;
+  --ivory-muted: #f1eadc;
+  --sandalwood: #c8a27a;
+  --kumkum-red: #b22222;
+  --live-red: #e53935;
+
+  --text-primary: #1a2421;
+  --text-secondary: #4e5d58;
+  --text-muted: #7a8a84;
+  --border-color: rgba(212, 175, 55, 0.35);
+  --border-subtle: rgba(11, 61, 46, 0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 6px rgba(11, 61, 46, 0.08);
+  --shadow-md: 0 6px 20px rgba(11, 61, 46, 0.12);
+  --shadow-gold: 0 4px 16px rgba(212, 175, 55, 0.25);
+
+  --nav-height: 64px;
+  --bottom-nav-height: 60px;
+  --container-max: 1200px;
+  --transition: 0.2s ease;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* 2. Reset &amp; Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg-dark);
-    color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
-/* Main Container */
-.splash-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--bg-dark);
-    overflow: hidden;
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--ivory-cream);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-bottom: var(--bottom-nav-height);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ==========================================================================
-   1. Logo Screen (logo.png + IMPERIA Text)
-   ========================================================================== */
-.logo-screen {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-    background: radial-gradient(circle at center, #14141d 0%, var(--bg-dark) 75%);
-    animation: logoZoomOut 1s ease forwards;
-    animation-delay: 2.5s;
+a {
+  color: var(--temple-green);
+  text-decoration: none;
+  transition: color var(--transition);
 }
 
-.imperia-logo,
-.logo {
-    width: 130px;
-    height: auto;
-    max-width: 45vw;
-    object-fit: contain;
-    filter: drop-shadow(0 0 18px var(--gold-glow));
-    animation: pulseLogo 2s infinite ease-in-out;
+a:hover {
+  color: var(--kasavu-gold-dark);
 }
 
-.logo-text {
-    color: var(--gold-primary);
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    margin-top: 20px;
-    text-transform: uppercase;
-    text-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+img, video {
+  max-width: 100%;
+  display: block;
 }
 
-/* ==========================================================================
-   2. Intro Video Screen (Intro.mp4)
-   ========================================================================== */
-.video-screen,
-.intro-container,
-#intro-screen {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    background: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-    animation: fadeInVideo 0.6s ease forwards;
-    animation-delay: 2.5s;
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
 }
 
-.video-screen.fade-out,
-.intro-container.fade-out,
-#intro-screen.fade-out {
-    opacity: 0 !important;
-    pointer-events: none;
+/* Subtle Kasavu top border accent */
+.kasavu-border-top {
+  border-top: 3px solid var(--kasavu-gold);
 }
 
-video,
-#introVideo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
-/* ==========================================================================
-   3. Auth Screen (Login / Sign Up Glassmorphism Card)
-   ========================================================================== */
-.auth-screen,
-#auth-screen,
-#authScreen {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    background: rgba(9, 9, 13, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+/* 3. Buttons &amp; Badges */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
 }
 
-.auth-screen.active,
-.auth-screen.visible,
-#auth-screen.active,
-#auth-screen.visible,
-#authScreen.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+.btn-primary {
+  background: linear-gradient(135deg, var(--temple-green), var(--temple-green-deep));
+  color: var(--kasavu-gold-light);
+  border-color: var(--kasavu-gold);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--temple-green-light), var(--temple-green));
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--kasavu-gold), var(--kasavu-gold-dark));
+  color: var(--temple-green-deep);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--kasavu-gold);
+  color: var(--temple-green);
+}
+
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.btn-live {
+  background: var(--live-red);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-live:hover {
+  filter: brightness(1.1);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--live-red);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.badge-live::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: pulseLive 1.4s infinite;
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* 4. Multi-Page Navigation (Top Header + Mobile Bottom Nav) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: var(--temple-green-deep);
+  border-bottom: 2px solid var(--kasavu-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-logo {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--kasavu-gold-light);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo span {
+  color: var(--ivory-cream);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--ivory-cream);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--kasavu-gold-light);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--kasavu-gold);
+  object-fit: cover;
+}
+
+/* Mobile Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: var(--temple-green-deep);
+  border-top: 2px solid var(--kasavu-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ivory-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+.bottom-nav a.active,
+.bottom-nav a:hover {
+  color: var(--kasavu-gold-light);
+}
+
+/* 5. Multi-Page Auth Screens (Login / Register) */
+.auth-page {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at top, #165c47 0%, var(--temple-green-deep) 60%, #081c17 100%);
 }
 
 .auth-card {
-    width: 100%;
-    max-width: 380px;
-    background: var(--surface-dark);
-    border: 1px solid var(--surface-border);
-    border-radius: 20px;
-    padding: 36px 28px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.08);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+  width: 100%;
+  max-width: 440px;
+  background: var(--ivory-surface);
+  border: 2px solid var(--kasavu-gold);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-md);
 }
 
-.auth-title {
-    color: var(--gold-primary);
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: 2px;
+.auth-header {
+  text-align: center;
+  margin-bottom: 24px;
 }
 
-.auth-subtitle {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin-bottom: 30px;
+.auth-header h1 {
+  color: var(--temple-green);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
 }
 
-/* Form Inputs */
-.input-group {
-    width: 100%;
-    margin-bottom: 16px;
-    text-align: left;
+.auth-header p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
 }
 
-.input-group input {
-    width: 100%;
-    padding: 13px 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    color: var(--text-primary);
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--ivory-muted);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
 }
 
-.input-group input:focus {
-    border-color: var(--gold-primary);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+.auth-tab {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
 }
 
-/* Buttons */
-.btn-group {
+.auth-tab.active {
+  background: var(--temple-green);
+  color: var(--kasavu-gold-light);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--temple-green);
+  margin-bottom: 6px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--ivory-cream);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--kasavu-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.auth-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* 6. Main App Layout */
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.sidebar-card {
+  background: var(--ivory-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 7. Square Stories Strip */
+.stories-section {
+  background: var(--ivory-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stories-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kasavu-gold) transparent;
+}
+
+.story-item {
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.story-frame {
+  position: relative;
+  width: 88px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  padding: 3px;
+  background: linear-gradient(135deg, var(--kasavu-gold), var(--temple-green));
+  transition: transform var(--transition);
+}
+
+.story-frame:hover {
+  transform: translateY(-2px);
+}
+
+.story-frame.seen {
+  background: var(--ivory-muted);
+}
+
+.story-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 2px solid var(--ivory-surface);
+}
+
+.story-add-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--temple-green);
+  color: var(--kasavu-gold-light);
+  border: 2px solid var(--ivory-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.story-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 8. Feed Cards */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post-card {
+  background: var(--ivory-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--kasavu-gold);
+  object-fit: cover;
+}
+
+.post-author-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--temple-green);
+}
+
+.post-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.post-media {
+  width: 100%;
+  background: #0b1613;
+  max-height: 540px;
+  object-fit: cover;
+}
+
+.post-body {
+  padding: 14px 16px;
+}
+
+.post-caption {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.post-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.action-btn:hover {
+  background: var(--ivory-muted);
+  color: var(--temple-green);
+}
+
+.action-btn.liked {
+  color: var(--kumkum-red);
+}
+
+.action-btn.saved {
+  color: var(--kasavu-gold-dark);
+}
+
+/* 9. Video Upload Modal &amp; Dropzone */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 61, 46, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--ivory-surface);
+  border: 2px solid var(--kasavu-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--temple-green-deep);
+  color: var(--kasavu-gold-light);
+  border-bottom: 1px solid var(--kasavu-gold);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--ivory-cream);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.upload-dropzone {
+  border: 2px dashed var(--kasavu-gold);
+  background: var(--ivory-cream);
+  border-radius: var(--radius-lg);
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  margin-bottom: 16px;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--temple-green);
+}
+
+.upload-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--ivory-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.upload-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--temple-green), var(--kasavu-gold));
+  transition: width 0.3s ease;
+}
+
+/* 10. Live Streaming Layout */
+.live-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.live-stage {
+  position: relative;
+  background: #07120f;
+  border: 2px solid var(--kasavu-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.live-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-overlay-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.viewer-count {
+  background: rgba(11, 61, 46, 0.8);
+  color: var(--ivory-cream);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.live-chat-panel {
+  background: var(--ivory-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  height: 460px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.live-chat-header {
+  padding: 12px 16px;
+  background: var(--temple-green-deep);
+  color: var(--kasavu-gold-light);
+  font-weight: 700;
+  border-bottom: 1px solid var(--kasavu-gold);
+}
+
+.live-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  background: var(--ivory-cream);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  border-left: 3px solid var(--kasavu-gold);
+}
+
+.chat-msg strong {
+  color: var(--temple-green);
+  margin-right: 6px;
+}
+
+.live-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--ivory-surface);
+}
+
+/* 11. Responsive Breakpoints */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .nav-links {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .story-item {
+    flex: 0 0 96px;
+  }
+
+  .story-frame {
+    width: 96px;
+  }
+
+  .app-layout {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .live-grid {
+    grid-template-columns: 1fr 320px;
+  }
 }
 
-.btn {
-    width: 100%;
-    padding: 14px 0;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-align: center;
-    border: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
+@media (min-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 240px 1fr 280px;
+  }
 
-.btn:active {
-    transform: scale(0.97);
-}
-
-.btn-login,
-.btn-primary {
-    background: linear-gradient(135deg, var(--gold-primary), #b8860b);
-    color: #09090d;
-    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
-}
-
-.btn-login:hover,
-.btn-primary:hover {
-    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55);
-}
-
-.btn-signup,
-.btn-secondary {
-    background: transparent;
-    color: var(--gold-light);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-}
-
-.btn-signup:hover,
-.btn-secondary:hover {
-    background: rgba(212, 175, 55, 0.1);
-}
-
-/* ==========================================================================
-   4. Animations
-   ========================================================================== */
-@keyframes logoZoomOut {
-    0% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(1.35);
-        visibility: hidden;
-    }
-}
-
-@keyframes fadeInVideo {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes pulseLogo {
-    0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 14px var(--gold-glow));
-    }
-    50% {
-        transform: scale(1.06);
-        filter: drop-shadow(0 0 26px rgba(212, 175, 55, 0.7));
-    }
+  .live-grid {
+    grid-template-columns: 1fr 360px;
+  }
 }
