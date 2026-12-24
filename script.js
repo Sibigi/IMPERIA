@@ -119,21 +119,18 @@ function saveUserToFirestore(user) {
 }
 
 function logoutUser() {
-    /*
+    
     firebase.auth().signOut().then(() => {
         currentUser = null;
         navigateTo('login-screen');
     }).catch(error => console.error("Logout Error:", error));
-    */
+    
     
     currentUser = null;
     navigateTo('login-screen');
-}
-
-function deleteAccount() {
+}function deleteAccount() {
     if (!confirm("क्या आप वाकई अपना खाता डिलीट करना चाहते हैं? यह कार्रवाई वापस नहीं ली जा सकती।")) {
-        return;
-    }
+        return;}
 
     if (currentUser) {
         /*
