@@ -1,289 +1,465 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMPERIA - Festive Edition</title>
-    <style>
-        :root {
-            --primary-bg: #FAF6F0;
-            --header-bg: #8B0000; /* Dark Red */
-            --header-text: #FFFFFF;
-            --accent-green: #1B4D3E; /* Dark Green */
-            --accent-gold: #D4AF37; /* Gold */
-            --text-color: #222222;
-            --card-bg: #FFFFFF;
-            --border-color: #E5D8C3;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIA - Festive Edition</title>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --surface-color: #121212;
+      --border-color: #262626;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a8a8a8;
+      --accent-blue: #0095f6;
+      --accent-blue-hover: #1877f2;
+      --accent-gold: #d4af37;
+    }
 
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            background-color: var(--primary-bg);
-            color: var(--text-color);
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        /* Festive Header */
-        header {
-            background-color: var(--header-bg);
-            color: var(--header-text);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 4px solid var(--accent-gold);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .logo {
-            font-size: 1.556rem;
-            font-weight: bold;
-            color: var(--accent-gold);
-        }
+    header {
+      background-color: var(--surface-color;
+      border-bottom: 1px solid var(--border-color;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent-gold;
+    }
 
-        .nav-links a {
-            color: var(--header-text);
-            text-decoration: none;
-            font-size: 1rem;
-        }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
 
-        .nav-links a:hover {
-            color: var(--accent-gold);
-        }
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-        .nav-right {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
+    .nav-links a:hover {
+      color: var(--accent-blue;
+    }
 
-        .btn {
-            background-color: var(--accent-green);
-            color: white;
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+    .nav-right {
+      display: flex;
+      gap: 0.75rem;
+    }
 
-        .btn-gold {
-            background-color: var(--header-bg);
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-        }
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
 
-        /* Container and Content */
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
+    .btn-primary {
+      background-color: var(--accent-blue;
+      color: #ffffff;
+    }
 
-        .hidden { display: none; }
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover;
+    }
 
-        /* Profile Section */
-        .profile-card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+    .btn-secondary {
+      background-color: #262626;
+      color: var(--text-primary;
+    }
 
-        .cover-photo {
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            background-color: var(--accent-green);
-        }
+    .btn-secondary:hover {
+      background-color: #363636;
+    }
 
-        .profile-info {
-            padding: 1rem;
-            display: flex;
-            align-items: flex-end;
-            margin-top: -50px;
-            gap: 1.5rem;
-        }
+    .btn-gold {
+      background-color: var(--accent-gold);
+      color: var(--bg-color;
+    }
 
-        .avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 4px solid white;
-            background-size: cover;
-            background-position: center;
-            background-color: #ccc;
-        }
+    .container {
+      width: 100%;
+      max-width: 935px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
 
-        /* Feed Section */
-        .feed-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    .auth-wrapper {
+      max-width: 380px;
+      margin: 3rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
 
-        .post-card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+    .auth-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
 
-        .post-input {
-            width: 100%;
-            padding: 0.8rem;
-            box-sizing: border-box;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            margin-bottom: 0.5rem;
-        }
+    .auth-card .logo {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
 
-        .post-media {
-            width: 100%;
-            border-radius: 4px;
-            margin-top: 0.5rem;
-        }
+    .auth-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
 
-        /* Utility */
-        .d-flex { display: flex; gap: 0.5rem; }
-    </style>
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color;
+      border-radius: 6px;
+      color: var(--text-primary;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--text-secondary);
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.7rem;
+    }
+
+    .auth-switch {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-switch button {
+      background: none;
+      border: none;
+      color: var(--accent-blue;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .profile-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-square {
+      width: 130px;
+      height: 130px;
+      border-radius: 12px;
+      border: 2px solid var(--accent-gold);
+      background-color: #262626;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    .profile-details {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .profile-top-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-username {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 1.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .profile-stats span strong {
+      color: var(--text-primary);
+    }
+
+    .profile-stats span {
+      color: var(--text-secondary);
+    }
+
+    .profile-bio {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .profile-bio strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .post-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.25rem;
+      }
+      .profile-top-row,
+      .profile-stats {
+        justify-content: center;
+      }
+      .feed-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Festive Header -->
-    <header>
+  <header>
+    <div class="logo">IMPERIA</div>
+    <nav class="nav-links">
+      <a href="#" onclick="showFeed(event)">Home</a>
+      <a href="#" onclick="showFeed(event)">Video</a>
+      <a href="#" onclick="showFeed(event)">Marketplace</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-secondary hidden" id="profileBtn" onclick="showProfile()">Profile</button>
+      <button class="btn btn-gold" id="authHeaderBtn" onclick="toggleAuth()">Log Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="auth-section" class="auth-wrapper">
+      <div class="auth-card">
         <div class="logo">IMPERIA</div>
-        <nav class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Video</a>
-            <a href="#">Marketplace</a>
-        </nav>
-        <div class="nav-right">
-            <button class="btn btn-gold" onclick="showProfile()">Profile</button>
-            <button class="btn btn-gold" id="loginBtn" onclick="toggleAuth()">Login</button>
-        </div>
-    </header>
+        <p class="auth-subtitle" id="authSubtitle">Welcome to IMPERIA Festive Edition. Log in to continue.</p>
 
-    <!-- Main Content Container -->
-    <div class="container">
+        <form id="login-form" class="auth-form" onsubmit="handleAuth(event, 'login')">
+          <div class="form-group">
+            <label for="login-email">Email or Username</label>
+            <input type="text" id="login-email" name="email" placeholder="Enter email or username" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">Log In</button>
+        </form>
 
-        <!-- Auth / Welcome Section -->
-        <section id="auth-section">
-            <h2>Welcome to IMPERIA Festive Edition</h2>
-            <p>Please log in or sign up to continue.</p>
-            <div class="d-flex">
-                <button class="btn" onclick="authenticateUser('login')">Log In</button>
-                <button class="btn" onclick="authenticateUser('signup')">Sign Up</button>
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event, 'signup')">
+          <div class="form-group">
+            <label for="signup-phone">Phone Number</label>
+            <input type="tel" id="signup-phone" name="phone" placeholder="Enter mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" name="email" placeholder="Enter email address" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <input type="text" id="signup-username" name="username" placeholder="Choose a username" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" placeholder="Create password" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">Create New Account</button>
+        </form>
+      </div>
+
+      <div class="auth-card auth-switch">
+        <span id="switchText">Don't have an account?</span>
+        <button type="button" id="switchBtn" onclick="switchAuthMode()">Sign up</button>
+      </div>
+    </section>
+
+    <div id="app-content" class="hidden">
+
+      <section class="profile-card">
+        <div class="profile-header">
+          <div class="avatar-square" id="profileAvatar" style="background-image: url('default-avatar.jpg');"></div>
+          <div class="profile-details">
+            <div class="profile-top-row">
+              <h2 class="profile-username" id="displayUsername">sibigi_nair</h2>
+              <button class="btn btn-secondary">Edit Profile</button>
+              <button class="btn btn-secondary">Share Profile</button>
             </div>
-            <form id="signup-form">
-</label>type="tel" id="phone" name="phone" name="phone" required> for="add hair Number:</section> label> 
-<input type="text" id="username" name="username" required>
+            <div class="profile-stats">
+              <span><strong>25</strong> posts</span>
+              <span><strong>553</strong> followers</span>
+              <span><strong>2,112</strong> following</span>
+            </div>
+            <div class="profile-bio">
+              <strong>Sibigi Mani Nair</strong>
+              CEO | Building empires, setting trends.<br />
+              High standards, higher ambitions.<br />
+              Busy making deals, but always open to a good vibe.
+            </div>
+          </div>
+        </div>
+      </section>
 
-<label for="password">Password:</label>
-<input type="password" id="password" name="password" required> </form>
-!-- App Main Content (Hidden until auth) -->
-        <main id="app-content" class="hidden">
+      <section class="feed-grid">
+        <div class="post-card">Post 1</div>
+        <div class="post-card">Post 2</div>
+        <div class="post-card">Post 3</div>
+      </section>
 
-            <!-- Profile & Cover Photo Section -->
-            <section class="profile-card">
-                <div class="cover-photo" id="coverPhoto" style="background-image: url('default-cover.jpg');"></div>
-                <div class="profile-info">
-                    <div class="avatar" id="avatarPhoto" style="background-image: url('default-avatar.png');"></div>
-                    <div>
-                        <h3>User Name</h3>
-                        <p>Bio / Creator Status</p>
-                    </div>
-                </div>
-                <div style="padding: 1rem;">
-                    <button class="btn" onclick="uploadPhoto('avatar')">Update Profile Photo</button>
-                    <button class="btn" onclick="uploadPhoto('cover')">Update Cover Photo</button>
-                    <button class="btn" style="background-color: #8B0000;" onclick="deleteAccount()">Delete Account</button>
-                </div>
-            </section>
-
-            <!-- Social Feed Section -->
-            <section class="feed-container">
-                <div class="post-card">
-                    <textarea class="post-input" placeholder="What's on your mind?"></textarea>
-                    <div class="d-flex">
-                        <button class="btn" onclick="createPost()">Post</button>
-                        <button class="btn" onclick="document.getElementById('fileInput').click()">Attach Media</button>
-                        <input type="file" id="fileInput" class="hidden" onchange="handleMedia(this)">
-                    </div>
-                </div>
-
-                <div id="postsContainer">
-                    <!-- Posts will be injected here -->
-                </div>
-            </section>
-
-        </main>
     </div>
 
-    <!-- JavaScript placeholders for logic -->
-    <script>
-        function toggleAuth() {
-            // Logic to toggle login state
-            alert('Auth toggled');
-        }
+  </main>
 
-        function authenticateUser(type) {
-            document.getElementById('auth-section').classList.add('hidden');
-            document.getElementById('app-content').classList.remove('hidden');
-        }
+  <script>
+    let isSignupMode = false;
+    let isAuthenticated = false;
 
-        function showProfile() {
-            // Logic to display profile section
-            alert('Profile view');
-        }
+    function switchAuthMode() {
+      isSignupMode = !isSignupMode;
+      document.getElementById('login-form').classList.toggle('hidden', isSignupMode);
+      document.getElementById('signup-form').classList.toggle('hidden', !isSignupMode);
+      document.getElementById('authSubtitle').textContent = isSignupMode
+        ? 'Create a new account to join IMPERIA.'
+        : 'Welcome to IMPERIA Festive Edition. Log in to continue.';
+      document.getElementById('switchText').textContent = isSignupMode
+        ? 'Already have an account?'
+        : "Don't have an account?";
+      document.getElementById('switchBtn').textContent = isSignupMode ? 'Log in' : 'Sign up';
+    }
 
-        function uploadPhoto(type) {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = (e) => {
-                const url = URL.createObjectURL(e.target.files[0]);
-                if (type === 'avatar') document.getElementById('avatarPhoto').style.backgroundImage = `url(${url})`;
-                if (type === 'cover') document.getElementById('coverPhoto').style.backgroundImage = `url(${url})`;
-            };
-            input.click();
+    function handleAuth(event, type) {
+      event.preventDefault();
+      if (type === 'signup') {
+        const username = document.getElementById('signup-username').value.trim();
+        if (username) {
+          document.getElementById('displayUsername').textContent = username;
         }
+      } else {
+        const emailOrUser = document.getElementById('login-email').value.trim();
+        if (emailOrUser) {
+          document.getElementById('displayUsername').textContent = emailOrUser.split('@')[0];
+        }
+      }
+      isAuthenticated = true;
+      updateView();
+    }
 
-        function createPost() {
-            const container = document.getElementById('postsContainer');
-            const post = document.createElement('div');
-            post.className = 'post-card';
-            post.innerHTML = '<p>New festive post content...</p>';
-            container.prepend(post);
-        }
+    function toggleAuth() {
+      isAuthenticated = false;
+      updateView();
+    }
 
-        function handleMedia(input) {
-            if (input.files && input.files[0]) {
-                const url = URL.createObjectURL(input.files[0]);
-                const container = document.getElementById('postsContainer');
-                const post = document.createElement('div');
-                post.className = 'post-card';
-                post.innerHTML = `<img src="${url}" class="post-media">`;
-                container.prepend(post);
-            }
-        }
+    function showProfile() {
+      if (isAuthenticated) {
+        updateView();
+      }
+    }
 
-        function deleteAccount() {
-            if (confirm('Are you sure you want to delete your account?')) {
-                document.getElementById('app-content').classList.add('hidden');
-                document.getElementById('auth-section').classList.remove('hidden');
-            }
-        }
-    </script>
+    function showFeed(event) {
+      event.preventDefault();
+      if (isAuthenticated) {
+        updateView();
+      }
+    }
+
+    function updateView() {
+      document.getElementById('auth-section').classList.toggle('hidden', isAuthenticated);
+      document.getElementById('app-content').classList.toggle('hidden', !isAuthenticated);
+      document.getElementById('profileBtn').classList.toggle('hidden', !isAuthenticated);
+      document.getElementById('authHeaderBtn').classList.toggle('hidden', !isAuthenticated);
+    }
+  </script>
 </body>
 </html>
-<button id="logout-btn">लॉग आउट</button>
