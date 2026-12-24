@@ -53,9 +53,10 @@ const renderVideoHub = () => {
     videoFeed.innerHTML = videos.map(v => `
         <div class="video-item">
             <h3>${v.title}</h3>
-            <video width="320" height="240" controls>
+            <<video width="320" height="240" controls>
                 <source src="${v.url}" type="video/mp4">
             </video>
+
         </div>
     `).join('');
 };
@@ -70,57 +71,4 @@ const renderSocialFeed = () => {
     postsContainer.innerHTML = posts.map(p => `
         <div class="post">
             <strong>${p.author}</strong>
-            <p>${p.content}</p>
-        </div>
-    `).join('');
-};
-
-const handleCreatePost = () => {
-    const postInput = document.getElementById('postInput');
-    const content = postInput.value.trim();
-    if (content && currentUser) {
-        posts.unshift({
-            author: currentUser.name,
-            content: content
-        });
-        postInput.value = '';
-        renderSocialFeed();
-    } else if (!currentUser) {
-        alert('Please log in to post.');
-    }
-};
-
-// Navigation Logic
-const setupNavigation = () => {
-    const feedSection = document.getElementById('feed-section');
-    const videoSection = document.getElementById('video-section');
-    const authSection = document.getElementById('auth-section');
-
-    document.getElementById('feedBtn').addEventListener('click', () => {
-        feedSection.style.display = 'block';
-        videoSection.style.display = 'none';
-        authSection.style.display = 'none';
-    });
-
-    document.getElementById('videoBtn').addEventListener('click', () => {
-        feedSection.style.display = 'none';
-        videoSection.style.display = 'block';
-        authSection.style.display = 'none';
-        renderVideoHub();
-    });
-
-    document.getElementById('analyticsBtn').addEventListener('click', () => {
-        alert('Analytics view linked to dashboard.');
-    });
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('loginBtn').addEventListener('click', handleLogin);
-    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-    document.getElementById('deleteAccountBtn').addEventListener('click', handleDeleteAccount);
-    document.getElementById('submitPostBtn').addEventListener('click', handleCreatePost);
-
-    setupNavigation();
-    updateAuthUI();
-    renderSocialFeed();
-});
+            <p>${p.p.content}</p>
