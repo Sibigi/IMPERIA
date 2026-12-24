@@ -3,93 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperia - Sibigi Mani Nair</title>
+    <title>Imperia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <div id="app-container">
-        <!-- Header -->
+        
         <header id="main-header">
             <h1>Imperia</h1>
-            <div id="user-info">
-                <span>Welcome, Sibigi Mani Nair</span>
-            </div>
+            <div id="user-info">Welcome, Sibigi Mani Nair</div>
             <div id="auth-controls">
-                <button id="loginBtn">Login</button>
-                <button id="logoutBtn" style="display:none;">Logout</button>
-                <button id="deleteAccountBtn" style="display:none;">Delete Account</button>
+                <button id="loginBtn">Log In</button>
+                <button id="logoutBtn">Log Out</button>
             </div>
         </header>
 
-        <!-- Sidebar -->
         <aside id="sidebar">
             <nav>
                 <ul>
-                    <li><button id="feedBtn">Social Feed</button></li>
-                    <li><button id="videoBtn">Video Hub</button></li>
-                    <li><button id="shortsBtn">Shorts Feed</button></li>
-                    <li><button id="pollsBtn">Interactive Polls</button></li>
-                    <li><button id="groupsBtn">Community Groups</button></li>
-                    <li><button id="analyticsBtn">Analytics</button></li>
+                    <li><button onclick="showSection('video-section')">Video Hub</button></li>
+                    <li><button onclick="showSection('shorts-section')">Shorts</button></li>
+                    <li><button onclick="showSection('polls-section')">Polls</button></li>
+                    <li><button onclick="showSection('groups-section')">Community Groups</button></li>
+                    <li><button onclick="showSection('feed-section')">Social Feed</button></li>
                 </ul>
             </nav>
         </aside>
 
-        <!-- Main Content Area -->
         <main id="main-content">
-            <!-- Auth Section -->
+            
             <section id="auth-section">
-                <!-- Auth forms will be toggled here -->
+                <h2>Account</h2>
+                <p>Manage your Imperia account settings here.</p>
+                <button id="deleteAccountBtn" style="background-color: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Delete Account</button>
             </section>
 
-            <!-- Video Hub Section -->
-            <section id="video-section" style="display:none;">
+            <section id="video-section">
                 <h2>Video Hub</h2>
-                <div id="video-player-container">
-                    <!-- HTML5 Video Player -->
-                </div>
-                <div id="video-feed">
-                    <!-- Video items -->
+                <div class="video-item">
+                    <h3>Featured Video</h3>
+                    <p>Video player and description will appear here.</p>
                 </div>
             </section>
 
-            <!-- Shorts Feed Section -->
-            <section id="shorts-section" style="display:none;">
-                <h2>Shorts Feed</h2>
-                <div id="shorts-container">
-                    <!-- Short-form video reels -->
+            <section id="shorts-section" style="display: none;">
+                <h2>Shorts</h2>
+                <div class="shorts-item">
+                    <h4>Short Title</h4>
+                    <p>Short form video content goes here.</p>
                 </div>
             </section>
 
-            <!-- Interactive Polls Section -->
-            <section id="polls-section" style="display:none;">
+            <section id="polls-section" style="display: none;">
                 <h2>Interactive Polls</h2>
-                <div id="polls-container">
-                    <!-- Active polls -->
+                <div class="poll-item">
+                    <h3>What do you think of Imperia?</h3>
+                    <button>Option A</button>
+                    <button>Option B</button>
                 </div>
             </section>
 
-            <!-- Community Groups Section -->
-            <section id="groups-section" style="display:none;">
+            <section id="groups-section" style="display: none;">
                 <h2>Community Groups</h2>
-                <div id="groups-container">
-                    <!-- User groups -->
+                <div class="group-item">
+                    <h3>Creators Hub</h3>
+                    <p>Join discussions and collaborate.</p>
                 </div>
             </section>
 
-            <!-- Social Feed Section -->
-            <section id="feed-section">
+            <section id="feed-section" style="display: none;">
                 <h2>Social Feed</h2>
-                <div id="post-creator">
+                <div class="post-creator">
                     <textarea id="postInput" placeholder="What's happening?"></textarea>
                     <button id="submitPostBtn">Post</button>
                 </div>
-                <div id="posts-container">
-                    <!-- Posts will appear here -->
-                </div>
+                <div id="postsContainer"></div>
             </section>
+
         </main>
+
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
