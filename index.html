@@ -1,75 +1,204 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMPERIA - Social & Creator Platform</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body><img src="logo.png"alt="IMPERIA Logo">
-   <video src="lntro.mp4"autoplay loop muted controls>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;IMPERIA - Welcome&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #0b0b0b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    <!-- Authentication Section -->
-    <section id="auth-section">
-        <h1>IMPERIA</h1>
-        
-        <!-- Login Form -->
-        <form id="login-form">
-            <input type="text" id="login-identifier" placeholder="Phone Number or Email" required>
-            <input type="password" id="login-password" placeholder="Password" required>
-            <button type="submit">Log In</button>
-        </form>
+        .splash-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
 
-        <!-- Signup Form -->
-        <form id="signup-form" style="display:none;">
-            <input type="text" id="signup-name" placeholder="Full Name" required>
-            <input type="text" id="signup-phone" placeholder="Phone Number" required>
-            
-            <button type="button" id="send-otp-btn">Send OTP</button>
+        .logo-screen {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            animation: logoFadeOut 1s ease forwards;
+            animation-delay: 2.5s;
+        }
 
-            <div id="otp-area" style="display:none;">
-                <input type="text" id="signup-otp" placeholder="Enter 6-digit OTP">
-                <button type="button" id="verify-otp-btn">Verify OTP</button>
-            </div>
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            animation: pulseLogo 2s infinite ease-in-out;
+        }
 
-            <select id="signup-gender" required>
-                <option value="" disabled selected>Select Gender</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-            </select>
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
 
-            <input type="email" id="signup-email" placeholder="Email" required>
-            <input type="password" id="signup-password" placeholder="Create Password" required>
-            <button type="submit">Sign Up</button>
-        </form>
+        .video-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInVideo 0.5s ease forwards;
+            animation-delay: 2.5s;
+        }
 
-        <button id="toggle-auth-btn">Don't have an account? Sign Up</button>
-    </section>
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    <!-- Main App Content (Initially Hidden) -->
-    <main id="app-content" style="display:none;">
-        
-        <!-- Navigation -->
-        <header>
-            <nav>
-                <button onclick="switchTab('feed')">Home</button>
-                <button onclick="switchTab('upload')">Upload</button>
-                <button onclick="switchTab('live')">Go Live</button>
-                <button onclick="switchTab('messages')">Messages</button>
-                <button onclick="switchTab('friends')">Friends</button>
-                <button onclick="switchTab('profile')">Profile</button>
-                <button onclick="logout()">Log Out</button>
-            </nav>
-        </header>
+        .auth-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            background: rgba(11, 11, 11, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
 
-        <!-- Profile Section -->
-        <section id="profile-section" class="tab-content">
-            <h2>User Profile</h2>
-            <div id="profile-details">
-                <p>Name: <span id="display-name"></span></p>
-                <p>Phone: <span id="display-phone"></span></p>
-                <p>Gender: <span id="display-gender"></span></p>
-            </div>
-            <!-- Delete Account -->
-            <button onclick="deleteAccount()" style="color:red;">—
+        .auth-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .auth-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .auth-subtitle {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 85%;
+            max-width: 320px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-login {
+            background: #6366f1;
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-signup {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes logoFadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.1); visibility: hidden; }
+        }
+
+        @keyframes fadeInVideo {
+            to { opacity: 1; }
+        }
+
+        @keyframes pulseLogo {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6); }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="splash-container"&gt;
+        &lt;div class="logo-screen"&gt;
+            &lt;div class="logo-icon"&gt;I&lt;/div&gt;
+            &lt;div class="logo-text"&gt;IMPERIA&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="video-screen"&gt;
+            &lt;video id="introVideo" muted playsinline&gt;
+                &lt;source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-lights-31910-large.mp4" type="video/mp4"&gt;
+            &lt;/video&gt;
+        &lt;/div&gt;
+        &lt;div class="auth-screen" id="authScreen"&gt;
+            &lt;h1 class="auth-title"&gt;Welcome to Imperia&lt;/h1&gt;
+            &lt;p class="auth-subtitle"&gt;Sign in or create an account to continue&lt;/p&gt;
+            &lt;div class="btn-group"&gt;
+                &lt;button class="btn btn-login"&gt;Log In&lt;/button&gt;
+                &lt;button class="btn btn-signup"&gt;Sign Up&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;script&gt;
+        const video = document.getElementById('introVideo');
+        const authScreen = document.getElementById('authScreen');
+        setTimeout(() =&gt; {
+            video.play().catch(() =&gt; showAuth());
+        }, 2500);
+        video.addEventListener('ended', showAuth);
+        function showAuth() { authScreen.classList.add('active'); }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
