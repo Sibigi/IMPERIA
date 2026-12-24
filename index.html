@@ -1,204 +1,162 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;IMPERIA - Welcome&lt;/title&gt;
-    &lt;style&gt;
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body, html {
-            width: 100%;
-            height: 100%;
-            background-color: #0b0b0b;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="splash-container">
+        <!-- 1. Logo Screen (logo.png + IMPERIA) -->
+        <section class="logo-screen" id="logo-screen">
+            <img src="logo.png" alt="IMPERIA Logo" class="imperia-logo">
+            <div class="logo-text">IMPERIA</div>
+        </section>
 
-        .splash-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-        }
+        <!-- 2. Intro Video Screen (Intro.mp4) -->
+        <section class="video-screen intro-container" id="intro-screen">
+            <video id="introVideo" muted playsinline preload="auto">
+                <source src="Intro.mp4" type="video/mp4">
+            </video>
+        </section>
 
-        .logo-screen {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 3;
-            animation: logoFadeOut 1s ease forwards;
-            animation-delay: 2.5s;
-        }
+        <!-- 3. Auth Screen (Login / Sign Up) -->
+        <section class="auth-screen" id="authScreen">
+            <div class="auth-card">
+                <h1 class="auth-title">IMPERIA</h1>
+                <p class="auth-subtitle">आगे बढ़ने के लिए लॉगिन या साइन अप करें</p>
 
-        .logo-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 36px;
-            font-weight: bold;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
-            animation: pulseLogo 2s infinite ease-in-out;
-        }
+                <div class="btn-group">
+                    <button class="btn btn-login" id="loginBtn" type="button" onclick="navigateTo('login-screen')">
+                        Log In
+                    </button>
+                    <button class="btn btn-signup" id="signupBtn" type="button" onclick="navigateTo('signup-screen')">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </section>
 
-        .logo-text {
-            color: white;
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: 4px;
-            margin-top: 20px;
-            opacity: 0.9;
-        }
+        <!-- 4. Login Screen (Phone + OTP) -->
+        <section class="auth-screen" id="login-screen" style="display: none;">
+            <div class="auth-card">
+                <h1 class="auth-title">Log In</h1>
+                <p class="auth-subtitle">अपना मोबाइल नंबर दर्ज करें</p>
 
-        .video-screen {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            animation: fadeInVideo 0.5s ease forwards;
-            animation-delay: 2.5s;
-        }
+                <div class="input-group">
+                    <input type="tel" id="phoneNumber" placeholder="+91 98765 43210" autocomplete="tel">
+                </div>
+                <div id="recaptcha-container"></div>
 
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+                <div class="btn-group">
+                    <button class="btn btn-primary" type="button" onclick="sendOTP(document.getElementById('phoneNumber').value)">
+                        Send OTP
+                    </button>
+                    <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen')">
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
 
-        .auth-screen {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: 4;
-            background: rgba(11, 11, 11, 0.95);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.8s ease;
-        }
+        <!-- 5. OTP Verification Screen -->
+        <section class="auth-screen" id="otp-verification-screen" style="display: none;">
+            <div class="auth-card">
+                <h1 class="auth-title">OTP वेरिफिकेशन</h1>
+                <p class="auth-subtitle">आपके नंबर पर भेजा गया OTP दर्ज करें</p>
 
-        .auth-screen.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+                <div class="input-group">
+                    <input type="text" id="otpCode" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric">
+                </div>
 
-        .auth-title {
-            color: white;
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
+                <div class="btn-group">
+                    <button class="btn btn-primary" type="button" onclick="verifyOTP(document.getElementById('otpCode').value)">
+                        Verify OTP
+                    </button>
+                    <button class="btn btn-secondary" type="button" onclick="navigateTo('login-screen')">
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
 
-        .auth-subtitle {
-            color: #9ca3af;
-            font-size: 16px;
-            margin-bottom: 40px;
-        }
+        <!-- 6. Sign Up Screen -->
+        <section class="auth-screen" id="signup-screen" style="display: none;">
+            <div class="auth-card">
+                <h1 class="auth-title">Sign Up</h1>
+                <p class="auth-subtitle">नया IMPERIA अकाउंट बनाएँ</p>
 
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            width: 85%;
-            max-width: 320px;
-        }
+                <div class="input-group">
+                    <input type="text" id="signupName" placeholder="पूरा नाम">
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="signupPhone" placeholder="+91 98765 43210" autocomplete="tel">
+                </div>
 
-        .btn {
-            width: 100%;
-            padding: 14px 0;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
-            border: none;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
+                <div class="btn-group">
+                    <button class="btn btn-primary" type="button" onclick="sendOTP(document.getElementById('signupPhone').value)">
+                        Create Account
+                    </button>
+                    <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen')">
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
 
-        .btn:active {
-            transform: scale(0.97);
-        }
+        <!-- 7. App Dashboard -->
+        <section class="auth-screen" id="app-dashboard" style="display: none;">
+            <div class="auth-card">
+                <h1 class="auth-title">IMPERIA</h1>
+                <p class="auth-subtitle">आप सफलतापूर्वक लॉगिन हो चुके हैं।</p>
 
-        .btn-login {
-            background: #6366f1;
-            color: white;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-        }
+                <div class="btn-group">
+                    <button class="btn btn-primary" type="button" onclick="logoutUser()">
+                        Log Out
+                    </button>
+                    <button class="btn btn-secondary" type="button" onclick="deleteAccount()">
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
 
-        .btn-signup {
-            background: transparent;
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-        }
+    <!-- Intro Logo -> Video -> Auth Transition Script -->
+    <script>
+        (function () {
+            const video = document.getElementById('introVideo');
+            const introScreen = document.getElementById('intro-screen');
+            const authScreen = document.getElementById('authScreen');
 
-        @keyframes logoFadeOut {
-            0% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.1); visibility: hidden; }
-        }
+            function showAuth() {
+                if (introScreen) {
+                    introScreen.classList.add('fade-out');
+                }
+                if (authScreen) {
+                    authScreen.style.display = 'flex';
+                    authScreen.classList.add('active');
+                }
+            }
 
-        @keyframes fadeInVideo {
-            to { opacity: 1; }
-        }
+            // Start Intro.mp4 right as the logo zooms out
+            setTimeout(() => {
+                if (video) {
+                    video.play().catch(() => showAuth());
+                } else {
+                    showAuth();
+                }
+            }, 2500);
 
-        @keyframes pulseLogo {
-            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4); }
-            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6); }
-        }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="splash-container"&gt;
-        &lt;div class="logo-screen"&gt;
-            &lt;div class="logo-icon"&gt;I&lt;/div&gt;
-            &lt;div class="logo-text"&gt;IMPERIA&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class="video-screen"&gt;
-            &lt;video id="introVideo" muted playsinline&gt;
-                &lt;source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-lights-31910-large.mp4" type="video/mp4"&gt;
-            &lt;/video&gt;
-        &lt;/div&gt;
-        &lt;div class="auth-screen" id="authScreen"&gt;
-            &lt;h1 class="auth-title"&gt;Welcome to Imperia&lt;/h1&gt;
-            &lt;p class="auth-subtitle"&gt;Sign in or create an account to continue&lt;/p&gt;
-            &lt;div class="btn-group"&gt;
-                &lt;button class="btn btn-login"&gt;Log In&lt;/button&gt;
-                &lt;button class="btn btn-signup"&gt;Sign Up&lt;/button&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;script&gt;
-        const video = document.getElementById('introVideo');
-        const authScreen = document.getElementById('authScreen');
-        setTimeout(() =&gt; {
-            video.play().catch(() =&gt; showAuth());
-        }, 2500);
-        video.addEventListener('ended', showAuth);
-        function showAuth() { authScreen.classList.add('active'); }
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+            if (video) {
+                video.addEventListener('ended', showAuth);
+                video.addEventListener('error', showAuth);
+            }
+        })();
+    </script>
+
+    <!-- App & Firebase Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
