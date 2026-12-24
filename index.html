@@ -1,157 +1,74 @@
-    &lt;!-- Log In Form --&gt;
-    &lt;form id="login-form" class="auth-form" onsubmit="handleAuth(event)"&gt;
-      &lt;div class="form-group"&gt;
-        &lt;label for="login-email"&gt;Mobile Number&lt;/label&gt;
-        &lt;input
-          type="tel"
-          id="login-email"
-          placeholder="Enter 10-digit mobile number"
-          pattern="[0-9]{10}"
-          required
-        /&gt;
-      &lt;/div&gt;
-      &lt;div class="form-group"&gt;
-        &lt;label for="login-pass"&gt;Password&lt;/label&gt;
-        &lt;input
-          type="password"
-          id="login-pass"
-          placeholder="Enter password"
-          required
-        /&gt;
-      &lt;/div&gt;
-      &lt;button type="submit" class="btn btn-primary auth-submit"&gt;Log In&lt;/button&gt;
-    &lt;/form&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIA - Social & Creator Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    &lt;!-- Sign Up Form --&gt;
-    &lt;form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)"&gt;
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-name"&gt;Full Name&lt;/label&gt;
-        &lt;input type="text" id="signup-name" placeholder="Enter full name" required /&gt;
-      &lt;/div&gt;
+    <!-- Authentication Section -->
+    <section id="auth-section">
+        <h1>IMPERIA</h1>
+        
+        <!-- Login Form -->
+        <form id="login-form">
+            <input type="text" id="login-identifier" placeholder="Phone Number or Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="submit">Log In</button>
+        </form>
 
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-phone"&gt;Mobile Number&lt;/label&gt;
-        &lt;input
-          type="tel"
-          id="signup-phone"
-          placeholder="Enter 10-digit mobile number"
-          pattern="[0-9]{10}"
-          required
-        /&gt;
-      &lt;/div&gt;
+        <!-- Signup Form -->
+        <form id="signup-form" style="display:none;">
+            <input type="text" id="signup-name" placeholder="Full Name" required>
+            <input type="text" id="signup-phone" placeholder="Phone Number" required>
+            
+            <button type="button" id="send-otp-btn">Send OTP</button>
 
-      &lt;!-- OTP Verification Block --&gt;
-      &lt;div id="otp-section" class="form-group otp-group"&gt;
-        &lt;button
-          type="button"
-          id="sendOtpBtn"
-          class="btn btn-secondary"
-          onclick="sendOTP()"
-        &gt;
-          Send OTP
-        &lt;/button&gt;
-        &lt;div id="recaptcha-container"&gt;&lt;/div&gt;
+            <div id="otp-area" style="display:none;">
+                <input type="text" id="signup-otp" placeholder="Enter 6-digit OTP">
+                <button type="button" id="verify-otp-btn">Verify OTP</button>
+            </div>
 
-        &lt;div id="otp-input-wrapper" class="hidden"&gt;
-          &lt;label for="signup-otp"&gt;Enter 6-Digit OTP&lt;/label&gt;
-          &lt;input
-            type="text"
-            id="signup-otp"
-            placeholder="Enter OTP"
-            pattern="[0-9]{6}"
-            maxlength="6"
-          /&gt;
-          &lt;button
-            type="button"
-            id="verifyOtpBtn"
-            class="btn btn-primary"
-            onclick="verifyOTP()"
-          &gt;
-            Verify OTP
-          &lt;/button&gt;
-          &lt;p id="otp-status" class="otp-status"&gt;&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
+            <select id="signup-gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
 
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-dob"&gt;Date of Birth&lt;/label&gt;
-        &lt;input type="date" id="signup-dob" required /&gt;
-      &lt;/div&gt;
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Create Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
 
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-gender"&gt;Gender&lt;/label&gt;
-        &lt;select id="signup-gender" required&gt;
-          &lt;option value=""&gt;Select Gender&lt;/option&gt;
-          &lt;option value="Male"&gt;Male&lt;/option&gt;
-          &lt;option value="Female"&gt;Female&lt;/option&gt;
-          &lt;option value="Other"&gt;Other&lt;/option&gt;
-          &lt;option value="Prefer not to say"&gt;Prefer not to say&lt;/option&gt;
-        &lt;/select&gt;
-      &lt;/div&gt;
+        <button id="toggle-auth-btn">Don't have an account? Sign Up</button>
+    </section>
 
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-aadhaar"&gt;Aadhaar Number&lt;/label&gt;
-        &lt;input
-          type="text"
-          id="signup-aadhaar"
-          required
-          pattern="[0-9]{12}"
-          maxlength="12"
-          title="12 अंकों का आधार नंबर डालें"
-          placeholder="12-digit Aadhaar number"
-        /&gt;
-      &lt;/div&gt;
+    <!-- Main App Content (Initially Hidden) -->
+    <main id="app-content" style="display:none;">
+        
+        <!-- Navigation -->
+        <header>
+            <nav>
+                <button onclick="switchTab('feed')">Home</button>
+                <button onclick="switchTab('upload')">Upload</button>
+                <button onclick="switchTab('live')">Go Live</button>
+                <button onclick="switchTab('messages')">Messages</button>
+                <button onclick="switchTab('friends')">Friends</button>
+                <button onclick="switchTab('profile')">Profile</button>
+                <button onclick="logout()">Log Out</button>
+            </nav>
+        </header>
 
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-email"&gt;Email&lt;/label&gt;
-        &lt;input type="email" id="signup-email" placeholder="Enter email address" required /&gt;
-      &lt;/div&gt;
-
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-username"&gt;Username&lt;/label&gt;
-        &lt;input type="text" id="signup-username" placeholder="Choose a username" required /&gt;
-      &lt;/div&gt;
-
-      &lt;div class="form-group"&gt;
-        &lt;label for="signup-password"&gt;Password&lt;/label&gt;
-        &lt;input type="password" id="signup-password" placeholder="Create password" minlength="6" required /&gt;
-      &lt;/div&gt;
-
-      &lt;button type="submit" id="signupSubmitBtn" class="btn btn-primary auth-submit" disabled&gt;
-        Sign Up
-      &lt;/button&gt;
-    &lt;/form&gt;
-
-    &lt;div class="auth-switch"&gt;
-      &lt;button id="switchBtn" class="btn btn-link" onclick="toggleAuthMode()"&gt;
-        Don't have an account? Sign Up
-      &lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;!-- App Content Area (Hidden by default) --&gt;
-&lt;section id="app-content" class="hidden"&gt;
-  &lt;div id="profileSection" class="profile-card"&gt;
-    &lt;div class="profile-header"&gt;
-      &lt;div id="avatarPhoto" class="avatar-square"&gt;&lt;/div&gt;
-      &lt;div class="profile-details"&gt;
-        &lt;h2 class="profile-username" id="displayName"&gt;Sibigi Mani Nair&lt;/h2&gt;
-        &lt;div class="profile-stats"&gt;
-          &lt;span&gt;<strong>0</strong> Posts&lt;/span&gt;
-          &lt;span&gt;<strong>253</strong> Followers&lt;/span&gt;
-          &lt;span&gt;<strong>2,112</strong> Following&lt;/span&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="profile-bio"&gt;
-      <strong>Sibigi Mani Nair</strong><br />
-      CEO | Building empires, setting trends.<br />
-      High standards, higher ambitions.<br />
-      Busy making deals, always open to a good vibe.
-    &lt;/div&gt;
-    &lt;button type="button" class="btn btn-secondary" onclick="handleLogout()"&gt;
-      Log Out
-    &lt;/button&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
+        <!-- Profile Section -->
+        <section id="profile-section" class="tab-content">
+            <h2>User Profile</h2>
+            <div id="profile-details">
+                <p>Name: <span id="display-name"></span></p>
+                <p>Phone: <span id="display-phone"></span></p>
+                <p>Gender: <span id="display-gender"></span></p>
+            </div>
+            <!-- Delete Account -->
+            <button onclick="deleteAccount()" style="color:red;">—
