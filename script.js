@@ -1,114 +1,43 @@
-// State Management
-let isVerified = false;
-let isLive = false;
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.querySelector('#login-form');
+    const signupForm = document.querySelector('#signup-form');
+    const authSection = document.querySelector('#auth-section');
+    const appSection = document.querySelector('#app-section');
 
-// Language Dictionary
-const translations = {
-    en: {
-        title: "Verify Identity",
-        namePlaceholder: "Full Name as per Aadhaar"
-    },
-    hi: {
-        title: "पहचान सत्यापित करें",
-        namePlaceholder: "आधार के अनुसार पूरा नाम"
+    if (localStorage.getItem('user')) {
+        authSection.classList.add('hidden');
+        appSection.classList.remove('hidden');
     }
-};
 
-// Language Selection Logic
-function changeLanguage(lang) {
-    const titleElement = document.querySelector('#auth-section h1');
-    const inputElement = document.getElementById('aadhaar-name');
+    signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.querySelector('#signup-user').value;
+        const pass = document.querySelector('#signup-pass').value;
 
-    if (translations[lang]) {
-        titleElement.innerText = translations[lang].title;
-        inputElement.placeholder = translations[lang].namePlaceholder;
-    }
-}
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        users[user] = pass;
+        localStorage.setItem('users', JSON.stringify(users));
 
-// Camera & Identity Verification
-async function startCamera() {
-    try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        document.getElementById('camera-stream').srcObject = stream;
-    } catch (err) {
-        console.error("Camera access denied:", err);
-        alert("Camera permission is required for identity verification.");
-    }
-}
-
-function captureFace() {
-    // Logic to capture frame and send to AI/Backend for verification
-    alert("Face captured. Running AI verification...");
-    
-    // Mocking success
-    document.getElementById('submit-btn').disabled = false;
-}
-
-function handleOnboarding(event) {
-    event.preventDefault();
-    isVerified = true;
-    document.getElementById('auth-section').classList.add('hidden');
-    document.getElementById('app-section').classList.remove('hidden');
-    initAdmin();
-}
-
-// Admin Management
-const users = [
-    { id: 1, name: "Aarav Sharma", status: "active" },
-    { id: 2, name: "Priya Patel", status: "active" }
-];
-
-function initAdmin() {
-    const list = document.getElementById('user-list');
-    list.innerHTML = ''; // Clear existing
-    users.forEach(user => {
-        const div = document.createElement('div');
-        div.innerHTML = `${user.name} 
-            <button onclick="blockUser(${user.id})">Block</button>
-            <button onclick="deleteUser(${user.id})">Delete</button>`;
-        list.appendChild(div);
+        alert('खाता बन गया! अब लॉग-इन करें।');
+        signupForm.reset();
+        document.getElementById('login-form').classList.remove('hidden');
+        document.getElementById('signup-form').classList.add('hidden');
     });
-}
 
-function blockUser(id) {
-    alert(`User ${id} blocked for 24 hours due to policy violation.`);
-    // Integration: Call POST /api/admin/block { userId: id }
-}
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.querySelector('#login-user').value;
+        const pass = document.querySelector('#login-pass').value;
 
-function deleteUser(id) {
-    alert(`User ${id} completely removed from database.`);
-    // Integration: Call DELETE /api/admin/user { userId: id }
-}
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
 
-// Media Handling & AI Moderation
-function handleMediaUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    // Trigger AI Verification before uploading to feed
-    alert("AI Moderation scanning video for violations...");
-    
-    // Integration: Send file to AI moderation API (e.g., AWS Rekognition)
-    const isSafe = true; // Placeholder for AI response
-
-    if (isSafe) {
-        const videoElement = document.createElement('video');
-        videoElement.src = URL.createObjectURL(file);
-        videoElement.controls = true;
-        videoElement.width = 300;
-        document.getElementById('feed-container').appendChild(videoElement);
-    } else {
-        alert("Content violation detected. Account flagged.");
-    }
-}
-
-function startLiveStream() {
-    if (!isLive) {
-        alert("Starting live stream. AI monitoring active.");
-        isLive = true;
-        // Integration: Initialize WebRTC stream
-    } else {
-        alert("Ending live stream.");
-        isLive = false;
-    }
-}
+        if (users[user] && users[user] === pass) {
+            localStorage.setItem('user', user);
+            authSection.classList.add('hidden');
+            appSection.classList.remove('hidden');
+            alert('लॉग-इन सफल!');
+        } else {
+            alert('गलत यूज़रनेम या पासवर्ड.');
+        }
+    });
+});
