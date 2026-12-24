@@ -1,117 +1,122 @@
-// State Management
-const appState = {
-    isLoggedIn: false,
-    currentUser: "Sibigi Mani Nair", // Default host account
-    followingSibigi: false
+// App State & User Management
+let state = {
+    user: null, // { username, isFollowing }
+    activeSection: 'video-hub',
+    messages: {
+        'general': [
+            { sender: 'System', text: 'Welcome to Imperia chat!' }
+        ]
+    },
+    friendRequests: ['Alex', 'TechDev'],
+    friends: ['CreatorMain']
 };
 
-// Check if user has followed
-const checkFollowStatus = () => {
-    const isFollowing = localStorage.getItem('followed_Sibigi');
-    if (!isFollowing) {
-        showFollowModal();
-    } else {
-        appState.followingSibigi = true;
-    }
-};
+document.addEventListener('DOMContentLoaded', () => {
+    initAuth();
+    loadFriendsUI();
+    loadMessagesUI();
+});
 
-const showFollowModal = () => {
-    let modal = document.getElementById('follow-modal');
-    if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'follow-modal';
-        modal.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; display:flex; align-items:center; justify-content:center; color:#fff;';
-        modal.innerHTML = `
-            <div style="background:#222; padding:2rem; border-radius:8px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.5);">
-                <h2>Welcome to Imperia</h2>
-                <p>To continue exploring, please follow the creator:</p>
-                <h3 style="color:#60a5fa; margin: 10px 0;">Sibigi Mani Nair</h3>
-                <button id="forceFollowBtn" style="padding:12px 24px; background:#2563eb; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">Follow & Enter</button>
-            </div>
-        `;
-        document.body.appendChild(modal);
-        
-        document.getElementById('forceFollowBtn').addEventListener('click', () => {
-            localStorage.setItem('followed_Sibigi', 'true');
-            appState.followingSibigi = true;
-            document.body.removeChild(modal);
-        });
-    }
-};
-
-// Section Navigation Logic
+// Section Switching
 function showSection(sectionId) {
-    // Only allow navigation if user has followed
-    if (!localStorage.getItem('followed_Sibigi')) {
-        showFollowModal();
-        return;
-    }
-
-    const sections = ['video-section', 'shorts-section', 'polls-section', 'groups-section', 'feed-section', 'auth-section'];
-    sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
+    state.activeSection = sectionId;
+    document.querySelectorAll('main > section').forEach(sec => {
+        sec.style.display = sec.id === sectionId ? 'block' : 'none';
     });
 
-    const activeSection = document.getElementById(sectionId);
-    if (activeSection) activeSection.style.display = 'block';
+    if (sectionId === 'messages') loadMessagesUI();
+    if (sectionId === 'friends') loadFriendsUI();
 }
 
-// Auth simulation
-const setupAuth = () => {
-    const userInfo = document.getElementById('user-info');
-    const authControls = document.getElementById('auth-controls');
-
-    document.getElementById('loginBtn').addEventListener('click', () => {
-        appState.isLoggedIn = true;
-        userInfo.textContent = `Welcome, ${appState.currentUser}`;
-        alert("Logged in!");
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-        appState.isLoggedIn = false;
-        userInfo.textContent = "Please sign in";
-        alert("Logged out.");
-    });
-
-    const deleteBtn = document.getElementById('deleteAccountBtn');
-    if(deleteBtn) {
-        deleteBtn.addEventListener('click', () => {
-            if(confirm("Are you sure you want to delete your account?")) {
-                localStorage.removeItem('followed_Sibigi');
-                appState.followingSibigi = false;
-                appState.isLoggedIn = false;
-                alert("Account deleted.");
-                location.reload();
-            }
-        });
+// Authentication Simulation
+function initAuth() {
+    const storedUser = localStorage.getItem('imperia_user');
+    if (storedUser) {
+        state.user = JSON.parse(storedUser);
+        updateUserUI();
+    } else {
+        document.getElementById('followModal').style.display = 'flex';
     }
-};
 
-// Social Feed Logic
-const setupFeed = () => {
-    const postBtn = document.getElementById('submitPostBtn');
-    const postInput = document.getElementById('postInput');
-    const postsContainer = document.getElementById('postsContainer');
-
-    postBtn.addEventListener('click', () => {
-        const text = postInput.value.trim();
-        if (text === "") return;
-
-        const postElement = document.createElement('div');
-        postElement.style.cssText = 'background:#222; padding:10px; margin-bottom:10px; border-radius:4px;';
-        postElement.innerHTML = `<p><strong>${appState.currentUser}</strong></p><p>${text}</p>`;
-
-        postsContainer.prepend(postElement);
-        postInput.value = '';
+    document.getElementById('modalFollowBtn').addEventListener('click', () => {
+        state.user = { username: 'Guest_' + Math.floor(Math.random()*1000), isFollowing: true };
+        localStorage.setItem('imperia_user', JSON.stringify(state.user));
+        document.getElementById('followModal').style.display = 'none';
+        updateUserUI();
     });
-};
 
-// Initialize app
-document.addEventListener('DOMContentLoaded', () => {
-    setupAuth();
-    setupFeed();
-    checkFollowStatus();
-    // Default view
-    showSection('video-section');
+    document.getElementById('authBtn').addEventListener('click', () => {
+        document.getElementById('authModal').style.display = 'flex';
+    });
+
+    document.getElementById('authSubmitBtn').addEventListener('click', () => {
+        const u = document.getElementById('usernameInput').value;
+        if (u) {
+            state.user = { ...state.user, username: u };
+            localStorage.setItem('imperia_user', JSON.stringify(state.user));
+            document.getElementById('authModal').style.display = 'none';
+            updateUserUI();
+        }
+    });
+}
+
+function updateUserUI() {
+    if (state.user) {
+        document.getElementById('userHandle').textContent = state.user.username;
+        document.getElementById('authBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'inline';
+    }
+}
+
+// Messaging Logic
+document.getElementById('sendMsgBtn').addEventListener('click', () => {
+    const input = document.getElementById('msgInput');
+    const text = input.value.trim();
+    if (text && state.user) {
+        if (!state.messages['general']) state.messages['general'] = [];
+        state.messages['general'].push({ sender: state.user.username, text });
+        input.value = '';
+        loadMessagesUI();
+    }
 });
+
+function loadMessagesUI() {
+    const area = document.getElementById('messagesArea');
+    area.innerHTML = '';
+    const chat = state.messages['general'] || [];
+    chat.forEach(msg => {
+        const div = document.createElement('div');
+        div.textContent = `[${msg.sender}] ${msg.text}`;
+        area.appendChild(div);
+    });
+}
+
+// Friends Logic
+function loadFriendsUI() {
+    const reqList = document.getElementById('friendRequestsList');
+    const friendsList = document.getElementById('friendsList');
+    
+    reqList.innerHTML = '';
+    state.friendRequests.forEach(req => {
+        const div = document.createElement('div');
+        div.textContent = req + ' ';
+        const acceptBtn = document.createElement('button');
+        acceptBtn.textContent = 'Accept';
+        acceptBtn.onclick = () => acceptFriend(req);
+        div.appendChild(acceptBtn);
+        reqList.appendChild(div);
+    });
+
+    friendsList.innerHTML = '';
+    state.friends.forEach(friend => {
+        const div = document.createElement('div');
+        div.textContent = friend;
+        friendsList.appendChild(div);
+    });
+}
+
+function acceptFriend(name) {
+    state.friends.push(name);
+    state.friendRequests = state.friendRequests.filter(r => r !== name);
+    loadFriendsUI();
+}
