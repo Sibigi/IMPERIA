@@ -1,149 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Identity Platform</title>
+    <title>IMPERIA - Festive Edition</itle>
     <style>
+        :root {
+            --primary-bg: #FAF6F0;
+            --header-bg: #8B0000; /* Dark Red */
+            --header-text: #FFFFFF;
+            --accent-green: #1B4D3E; /* Dark Green */
+            --accent-gold: #D4AF37; /* Gold */
+            --text-color: #222222;
+            --card-bg: #FFFFFF;
+            --border-color: #E5D8C3;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+        }
+
+        /* Festive Header */
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.556rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--header-text);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-gold {
+            background-color: var(--header-bg);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Container and Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
         .hidden { display: none; }
-        body { font-family: sans-serif; margin: 20px; }
-        .dashboard-grid { display: flex; gap: 20px; }
-        .user-list { width: 30%; border: 1px solid #ccc; padding: 10px; }
+
+        /* Profile Section */
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .cover-photo {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            background-color: var(--accent-green);
+        }
+
+        .profile-info {
+            padding: 1rem;
+            display: flex;
+            align-items: flex-end;
+            margin-top: -50px;
+            gap: 1.5rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background-size: cover;
+            background-position: center;
+            background-color: #ccc;
+        }
+
+        /* Feed Section */
+        .feed-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .post-input {
+            width: 100%;
+            padding: 0.8rem;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-media {
+            width: 100%;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        /* Utility */
+        .d-flex { display: flex; gap: 0.5rem; }
     </style>
 </head>
 <body>
 
-    <!-- Language Selection -->
+    <!-- Festive Header -->
     <header>
-        <select id="language-select" onchange="changeLanguage(this.value)">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-            <!-- Add remaining languages -->
-        </select>
+        <div class="logo">IMPERIA</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Video</a>
+            <a href="#">Marketplace</a>
+        </nav>
+        <div class="nav-right">
+            <button class="btn btn-gold" onclick="showProfile()">Profile</button>
+            <button class="btn btn-gold" id="loginBtn" onclick="toggleAuth()">Login</button>
+        </div>
     </header>
 
-    <!-- Onboarding / Auth Section -->
-    <section id="auth-section">
-        <h1>Verify Identity</h1>
-        <form id="onboarding-form" onsubmit="handleOnboarding(event)">
-            <input type="text" id="aadhaar-name" placeholder="Full Name as per Aadhaar" required><br><br>
-            <video id="camera-stream" width="320" height="240" autoplay></video><br>
-            <button type="button" onclick="startCamera()">Start Camera</button>
-            <button type="button" onclick="captureFace()">Verify Face</button><br><br>
-            <button type="submit" id="submit-btn" disabled>Complete Verification</button>
-        </form>
-    </section>
+    <!-- Main Content Container -->
+    <div class="container">
 
-    <!-- Main App Section (Hidden until verified) -->
-    <section id="app-section" class="hidden">
-        <!-- Admin Dashboard -->
-        <div id="admin-panel">
-            <h2>Admin Dashboard</h2>
-            <div class="user-list" id="user-list">
-                <h3>Registered Users</h3>
-                <!-- Populated via JS -->
+        <!-- Auth / Welcome Section -->
+        <section id="auth-section">
+            <h2>Welcome to IMPERIA Festive Edition</h2>
+            <p>Please log in or sign up to continue.</p>
+            <div class="d-flex">
+                <button class="btn" onclick="authenticateUser('login')">Log In</button>
+                <button class="btn" onclick="authenticateUser('signup')">Sign Up</button>
             </div>
-        </div>
+        </section>
 
-        <!-- Feed & Live Section -->
-        <div id="content-feed">
-            <h2>Live Feed</h2>
-            <button onclick="startLiveStream()">Go Live</button>
-            <input type="file" id="media-upload" accept="video/*" onchange="handleMediaUpload(event)">
-            <div id="feed-container"></div>
-        </div>
-    </section>
+        <!-- App Main Content (Hidden until auth) -->
+        <main id="app-content" class="hidden">
 
+            <!-- Profile & Cover Photo Section -->
+            <section class="profile-card">
+                <div class="cover-photo" id="coverPhoto" style="background-image: url('default-cover.jpg');"></div>
+                <div class="profile-info">
+                    <div class="avatar" id="avatarPhoto" style="background-image: url('default-avatar.png');"></div>
+                    <div>
+                        <h3>User Name</h3>
+                        <p>Bio / Creator Status</p>
+                    </div>
+                </div>
+                <div style="padding: 1rem;">
+                    <button class="btn" onclick="uploadPhoto('avatar')">Update Profile Photo</button>
+                    <button class="btn" onclick="uploadPhoto('cover')">Update Cover Photo</button>
+                    <button class="btn" style="background-color: #8B0000;" onclick="deleteAccount()">Delete Account</button>
+                </div>
+            </section>
+
+            <!-- Social Feed Section -->
+            <section class="feed-container">
+                <div class="post-card">
+                    <textarea class="post-input" placeholder="What's on your mind?"></textarea>
+                    <div class="d-flex">
+                        <button class="btn" onclick="createPost()">Post</button>
+                        <button class="btn" onclick="document.getElementById('fileInput').click()">Attach Media</button>
+                        <input type="file" id="fileInput" class="hidden" onchange="handleMedia(this)">
+                    </div>
+                </div>
+
+                <div id="postsContainer">
+                    <!-- Posts will be injected here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript placeholders for logic -->
     <script>
-        // State Management
-        let isVerified = false;
-        let isLive = false;
-
-        // Language Dictionary Placeholder
-        const translations = {
-            en: { title: "Verify Identity", namePlaceholder: "Full Name as per Aadhaar" },
-            hi: { title: "पहचान सत्यापित करें", namePlaceholder: "आधार के अनुसार पूरा नाम" }
-        };
-
-        function changeLanguage(lang) {
-            document.querySelector('#auth-section h1').innerText = translations[lang].title;
-            document.getElementById('aadhaar-name').placeholder = translations[lang].namePlaceholder;
+        function toggleAuth() {
+            // Logic to toggle login state
+            alert('Auth toggled');
         }
 
-        // Camera & Identity Verification
-        async function startCamera() {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-            document.getElementById('camera-stream').srcObject = stream;
-        }
-
-        function captureFace() {
-            // Logic to capture frame and send to AI/Backend for verification
-            alert("Face captured. Running AI verification...");
-            // Mocking success
-            document.getElementById('submit-btn').disabled = false;
-        }
-
-        function handleOnboarding(event) {
-            event.preventDefault();
-            isVerified = true;
+        function authenticateUser(type) {
             document.getElementById('auth-section').classList.add('hidden');
-            document.getElementById('app-section').classList.remove('hidden');
-            initAdmin();
+            document.getElementById('app-content').classList.remove('hidden');
         }
 
-        // Admin Management
-        const users = [
-            { id: 1, name: "Aarav Sharma", status: "active" },
-            { id: 2, name: "Priya Patel", status: "active" }
-        ];
-
-        function initAdmin() {
-            const list = document.getElementById('user-list');
-            users.forEach(user => {
-                const div = document.createElement('div');
-                div.innerHTML = `${user.name} 
-                    <button onclick="blockUser(${user.id})">Block</button>
-                    <button onclick="deleteUser(${user.id})">Delete</button>`;
-                list.appendChild(div);
-            });
+        function showProfile() {
+            // Logic to display profile section
+            alert('Profile view');
         }
 
-        function blockUser(id) {
-            alert(`User ${id} blocked for 24 hours due to policy violation.`);
+        function uploadPhoto(type) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const url = URL.createObjectURL(e.target.files[0]);
+                if (type === 'avatar') document.getElementById('avatarPhoto').style.backgroundImage = `url(${url})`;
+                if (type === 'cover') document.getElementById('coverPhoto').style.backgroundImage = `url(${url})`;
+            };
+            input.click();
         }
 
-        function deleteUser(id) {
-            alert(`User ${id} completely removed from database.`);
+        function createPost() {
+            const container = document.getElementById('postsContainer');
+            const post = document.createElement('div');
+            post.className = 'post-card';
+            post.innerHTML = '<p>New festive post content...</p>';
+            container.prepend(post);
         }
 
-        // Media Handling & AI Moderation
-        function handleMediaUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            // Trigger AI Verification before uploading to feed
-            alert("AI Moderation scanning video for violations...");
-            
-            // Mock check
-            const isSafe = true; 
-            if (isSafe) {
-                const videoElement = document.createElement('video');
-                videoElement.src = URL.createObjectURL(file);
-                videoElement.controls = true;
-                videoElement.width = 300;
-                document.getElementById('feed-container').appendChild(videoElement);
-            } else {
-                alert("Content violation detected. Account flagged.");
+        function handleMedia(input) {
+            if (input.files && input.files[0]) {
+                const url = URL.createObjectURL(input.files[0]);
+                const container = document.getElementById('postsContainer');
+                const post = document.createElement('div');
+                post.className = 'post-card';
+                post.innerHTML = `<img src="${url}" class="post-media">`;
+                container.prepend(post);
             }
         }
 
-        function startLiveStream() {
-            if (!isLive) {
-                alert("Starting live stream. AI monitoring active.");
-                isLive = true;
-            } else {
-                alert("Ending live stream.");
-                isLive = false;
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account?')) {
+                document.getElementById('app-content').classList.add('hidden');
+                document.getElementById('auth-section').classList.remove('hidden');
             }
         }
     </script>
