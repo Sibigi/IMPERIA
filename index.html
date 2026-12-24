@@ -1,135 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IMPERIA</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>div class="side-video-container"> <video autoplay muted loop playsinline controls><source src="YTShort_24Dec2026_22_27_44.mp4" type="video/mp4"></video></div>.
-  <header>
-    <div class="logo">IMPERIA</div>
-    <img src="logo.png" alt="logo" style="height: 30px;">
-    <nav class="nav-links">
-      <a href="#" onclick="showFeed(event)">Home</a>
-      <a href="#" onclick="showProfile(event)">Profile</a>
-    </nav>
-    <nav class="nav-right">
-      <button id="logutBtn" class="btn btn-secondary hidden" onclick="logut()">लॉग आउट</button>
-    </nav>
-  </header>
+    &lt;!-- Log In Form --&gt;
+    &lt;form id="login-form" class="auth-form" onsubmit="handleAuth(event)"&gt;
+      &lt;div class="form-group"&gt;
+        &lt;label for="login-email"&gt;Mobile Number&lt;/label&gt;
+        &lt;input
+          type="tel"
+          id="login-email"
+          placeholder="Enter 10-digit mobile number"
+          pattern="[0-9]{10}"
+          required
+        /&gt;
+      &lt;/div&gt;
+      &lt;div class="form-group"&gt;
+        &lt;label for="login-pass"&gt;Password&lt;/label&gt;
+        &lt;input
+          type="password"
+          id="login-pass"
+          placeholder="Enter password"
+          required
+        /&gt;
+      &lt;/div&gt;
+      &lt;button type="submit" class="btn btn-primary auth-submit"&gt;Log In&lt;/button&gt;
+    &lt;/form&gt;
 
-  <main class="container">
-    <section id="auth-section" class="auth-wrapper">
-      <div class="auth-card">
-        <div class="logo">IMPERIA</div>
-        <p class="auth-subtitle">Please log in or sign up to continue.</p>
+    &lt;!-- Sign Up Form --&gt;
+    &lt;form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)"&gt;
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-name"&gt;Full Name&lt;/label&gt;
+        &lt;input type="text" id="signup-name" placeholder="Enter full name" required /&gt;
+      &lt;/div&gt;
 
-        <!-- Log In Form -->
-        <form id="login-form" class="auth-form" onsubmit="handleAuth(event)">
-          <div class="form-group">
-            <label for="login-email">Mobile Number</label>
-            <input type="text" id="login-email" required />
-          </div>
-          <div class="form-group">
-            <label for="login-pass">Password</label>
-            <input type="password" id="login-pass" required />
-          </div>
-          <button type="submit" class="btn btn-primary auth-submit">Log In</button>
-        </form>
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-phone"&gt;Mobile Number&lt;/label&gt;
+        &lt;input
+          type="tel"
+          id="signup-phone"
+          placeholder="Enter 10-digit mobile number"
+          pattern="[0-9]{10}"
+          required
+        /&gt;
+      &lt;/div&gt;
 
-        <!-- Sign Up Form -->
-        <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)">
-          <div class="form-group">
-            <label for="signup-name">Full Name</label>
-            <input type="text" id="signup-name" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-phone">Mobile Number</label>
-            <input type="tel" id="signup-phone" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-dob">Date of Birth</label>
-            <input type="date" id="signup-dob" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-aadhaar">Aadhaar Number</label>
-            <input type="text" id="signup-aadhaar" required pattern="[0-9]{12}" title="12 अंकों का आधार नंबर डालें" placeholder="12 अंकों का आधार" />
-          </div>
-          <div class="form-group">
-            <label for="signup-email">Email</label>
-            <input type="email" id="signup-email" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-username">Username</label>
-            <input type="text" id="signup-signup-username" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-password">Password</label>
-            <input type="password" id="signup-password" required />
-          </div>
-          <button type="submit" class="btn btn-primary auth-submit">Sign Up</button>
-        </form>
+      &lt;!-- OTP Verification Block --&gt;
+      &lt;div id="otp-section" class="form-group otp-group"&gt;
+        &lt;button
+          type="button"
+          id="sendOtpBtn"
+          class="btn btn-secondary"
+          onclick="sendOTP()"
+        &gt;
+          Send OTP
+        &lt;/button&gt;
+        &lt;div id="recaptcha-container"&gt;&lt;/div&gt;
 
-        <div class="auth-switch">
-          <button id="switchBtn" class="btn btn-link" onclick="toggleAuthMode()">Don't have an account? Sign Up</button>
-        </div>
-      </div>
-    </section>
+        &lt;div id="otp-input-wrapper" class="hidden"&gt;
+          &lt;label for="signup-otp"&gt;Enter 6-Digit OTP&lt;/label&gt;
+          &lt;input
+            type="text"
+            id="signup-otp"
+            placeholder="Enter OTP"
+            pattern="[0-9]{6}"
+            maxlength="6"
+          /&gt;
+          &lt;button
+            type="button"
+            id="verifyOtpBtn"
+            class="btn btn-primary"
+            onclick="verifyOTP()"
+          &gt;
+            Verify OTP
+          &lt;/button&gt;
+          &lt;p id="otp-status" class="otp-status"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
 
-    <!-- App Content Area (Hidden by default) -->
-    <section id="app-content" class="hidden">
-      <div id="profileSection" class="profile-card">
-        <div class="profile-header">
-          <div id="avatarPhoto" class="avatar-square"></div>
-          <div class="profile-details">
-            <h2 class="profile-username" id="displayName">Sibigi Mani Nair</h2>
-            <div class="profile-stats">
-              <span><strong>0</strong> Posts</span>
-              <span><strong>253</strong> Followers</span>
-              <span><strong>2,112</strong> Following</span>
-            </div>
-          </div>
-        </div>
-        <div class="profile-bio">
-          <strong>Sibigi Mani Nair</strong><br />
-          CEO | Building empires, setting trends.<br />
-          High standards, higher ambitions.<br />
-          Busy making deals, always open to a good vibe.
-        </div>
-      </div>
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-dob"&gt;Date of Birth&lt;/label&gt;
+        &lt;input type="date" id="signup-dob" required /&gt;
+      &lt;/div&gt;
 
-      <div class="feed-grid">
-        <div class="post-card">Post 1</div>
-        <div class="post-card">Post 2</div>
-        <div class="post-card">Post 3</div>
-      </div>
-    </section>
-  </main>
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-gender"&gt;Gender&lt;/label&gt;
+        &lt;select id="signup-gender" required&gt;
+          &lt;option value=""&gt;Select Gender&lt;/option&gt;
+          &lt;option value="Male"&gt;Male&lt;/option&gt;
+          &lt;option value="Female"&gt;Female&lt;/option&gt;
+          &lt;option value="Other"&gt;Other&lt;/option&gt;
+          &lt;option value="Prefer not to say"&gt;Prefer not to say&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
 
-  <script src="script.js"></script>
-  <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-aadhaar"&gt;Aadhaar Number&lt;/label&gt;
+        &lt;input
+          type="text"
+          id="signup-aadhaar"
+          required
+          pattern="[0-9]{12}"
+          maxlength="12"
+          title="12 अंकों का आधार नंबर डालें"
+          placeholder="12-digit Aadhaar number"
+        /&gt;
+      &lt;/div&gt;
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDraFnDws-Ys3YFcGDb2gU8SnJ62BSnGcs",
-    authDomain: "imperia-168ee.firebaseapp.com",
-    projectId: "imperia-168ee",
-    storageBucket: "imperia-168ee.firebasestorage.app",
-    messagingSenderId: "1005002535597",
-    appId: "1:1005002535597:web:cda7afa73a66ec73fc0c24",
-    measurementId: "G-75GDWCBZLY"
-  };
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-email"&gt;Email&lt;/label&gt;
+        &lt;input type="email" id="signup-email" placeholder="Enter email address" required /&gt;
+      &lt;/div&gt;
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
-</body> 
-</html>
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-username"&gt;Username&lt;/label&gt;
+        &lt;input type="text" id="signup-username" placeholder="Choose a username" required /&gt;
+      &lt;/div&gt;
+
+      &lt;div class="form-group"&gt;
+        &lt;label for="signup-password"&gt;Password&lt;/label&gt;
+        &lt;input type="password" id="signup-password" placeholder="Create password" minlength="6" required /&gt;
+      &lt;/div&gt;
+
+      &lt;button type="submit" id="signupSubmitBtn" class="btn btn-primary auth-submit" disabled&gt;
+        Sign Up
+      &lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;div class="auth-switch"&gt;
+      &lt;button id="switchBtn" class="btn btn-link" onclick="toggleAuthMode()"&gt;
+        Don't have an account? Sign Up
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- App Content Area (Hidden by default) --&gt;
+&lt;section id="app-content" class="hidden"&gt;
+  &lt;div id="profileSection" class="profile-card"&gt;
+    &lt;div class="profile-header"&gt;
+      &lt;div id="avatarPhoto" class="avatar-square"&gt;&lt;/div&gt;
+      &lt;div class="profile-details"&gt;
+        &lt;h2 class="profile-username" id="displayName"&gt;Sibigi Mani Nair&lt;/h2&gt;
+        &lt;div class="profile-stats"&gt;
+          &lt;span&gt;<strong>0</strong> Posts&lt;/span&gt;
+          &lt;span&gt;<strong>253</strong> Followers&lt;/span&gt;
+          &lt;span&gt;<strong>2,112</strong> Following&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="profile-bio"&gt;
+      <strong>Sibigi Mani Nair</strong><br />
+      CEO | Building empires, setting trends.<br />
+      High standards, higher ambitions.<br />
+      Busy making deals, always open to a good vibe.
+    &lt;/div&gt;
+    &lt;button type="button" class="btn btn-secondary" onclick="handleLogout()"&gt;
+      Log Out
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
