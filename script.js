@@ -60,5 +60,12 @@ function setupP2P() {
         const channel = event.channel;
         channel.onmessage = (e) => console.log("Received P2P:", e.data);
     };
-}
+}const logoutBtn = document.querySelector('#logout-btn');
+
+logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('user');
+    authSection.classList.remove('hidden');
+    appSection.classList.add('hidden');
+});
+
 
