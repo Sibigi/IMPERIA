@@ -1,465 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMPERIA - Festive Edition</title>
-  <style>
-    :root {
-      --bg-color: #000000;
-      --surface-color: #121212;
-      --border-color: #262626;
-      --text-primary: #f5f5f5;
-      --text-secondary: #a8a8a8;
-      --accent-blue: #0095f6;
-      --accent-blue-hover: #1877f2;
-      --accent-gold: #d4af37;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-primary;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background-color: var(--surface-color;
-      border-bottom: 1px solid var(--border-color;
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--accent-gold;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .nav-links a {
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent-blue;
-    }
-
-    .nav-right {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s, background-color 0.2s;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-blue;
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-blue-hover;
-    }
-
-    .btn-secondary {
-      background-color: #262626;
-      color: var(--text-primary;
-    }
-
-    .btn-secondary:hover {
-      background-color: #363636;
-    }
-
-    .btn-gold {
-      background-color: var(--accent-gold);
-      color: var(--bg-color;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 935px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      flex: 1;
-    }
-
-    .auth-wrapper {
-      max-width: 380px;
-      margin: 3rem auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .auth-card {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 2rem 1.75rem;
-      text-align: center;
-    }
-
-    .auth-card .logo {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .auth-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      text-align: left;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .form-group label {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color;
-      border-radius: 6px;
-      color: var(--text-primary;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .form-group input:focus {
-      border-color: var(--text-secondary);
-    }
-
-    .auth-submit {
-      width: 100%;
-      margin-top: 0.5rem;
-      padding: 0.7rem;
-    }
-
-    .auth-switch {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-    }
-
-    .auth-switch button {
-      background: none;
-      border: none;
-      color: var(--accent-blue;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.875rem;
-    }
-
-    .profile-card {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .avatar-square {
-      width: 130px;
-      height: 130px;
-      border-radius: 12px;
-      border: 2px solid var(--accent-gold);
-      background-color: #262626;
-      background-size: cover;
-      background-position: center;
-      flex-shrink: 0;
-    }
-
-    .profile-details {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .profile-top-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .profile-username {
-      font-size: 1.35rem;
-      font-weight: 600;
-    }
-
-    .profile-stats {
-      display: flex;
-      gap: 1.75rem;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .profile-stats span strong {
-      color: var(--text-primary);
-    }
-
-    .profile-stats span {
-      color: var(--text-secondary);
-    }
-
-    .profile-bio {
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .profile-bio strong {
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .feed-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-
-    .post-card {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
-      .profile-header {
-        flex-direction: column;
-        text-align: center;
-        gap: 1.25rem;
-      }
-      .profile-top-row,
-      .profile-stats {
-        justify-content: center;
-      }
-      .feed-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMPERIA - Festive Edition</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <header>
-    <div class="logo">IMPERIA</div>
-    <nav class="nav-links">
-      <a href="#" onclick="showFeed(event)">Home</a>
-      <a href="#" onclick="showFeed(event)">Video</a>
-      <a href="#" onclick="showFeed(event)">Marketplace</a>
-    </nav>
-    <div class="nav-right">
-      <button class="btn btn-secondary hidden" id="profileBtn" onclick="showProfile()">Profile</button>
-      <button class="btn btn-gold" id="authHeaderBtn" onclick="toggleAuth()">Log Out</button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <section id="auth-section" class="auth-wrapper">
-      <div class="auth-card">
+    <header>
         <div class="logo">IMPERIA</div>
-        <p class="auth-subtitle" id="authSubtitle">Welcome to IMPERIA Festive Edition. Log in to continue.</p>
-
-        <form id="login-form" class="auth-form" onsubmit="handleAuth(event, 'login')">
-          <div class="form-group">
-            <label for="login-email">Email or Username</label>
-            <input type="text" id="login-email" name="email" placeholder="Enter email or username" required />
-          </div>
-          <div class="form-group">
-            <label for="login-password">Password</label>
-            <input type="password" id="login-password" name="password" placeholder="Enter password" required />
-          </div>
-          <button type="submit" class="btn btn-primary auth-submit">Log In</button>
-        </form>
-
-        <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event, 'signup')">
-          <div class="form-group">
-            <label for="signup-phone">Phone Number</label>
-            <input type="tel" id="signup-phone" name="phone" placeholder="Enter mobile number" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-email">Email Address</label>
-            <input type="email" id="signup-email" name="email" placeholder="Enter email address" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-username">Username</label>
-            <input type="text" id="signup-username" name="username" placeholder="Choose a username" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-password">Password</label>
-            <input type="password" id="signup-password" name="password" placeholder="Create password" required />
-          </div>
-          <button type="submit" class="btn btn-primary auth-submit">Create New Account</button>
-        </form>
-      </div>
-
-      <div class="auth-card auth-switch">
-        <span id="switchText">Don't have an account?</span>
-        <button type="button" id="switchBtn" onclick="switchAuthMode()">Sign up</button>
-      </div>
-    </section>
-
-    <div id="app-content" class="hidden">
-
-      <section class="profile-card">
-        <div class="profile-header">
-          <div class="avatar-square" id="profileAvatar" style="background-image: url('default-avatar.jpg');"></div>
-          <div class="profile-details">
-            <div class="profile-top-row">
-              <h2 class="profile-username" id="displayUsername">sibigi_nair</h2>
-              <button class="btn btn-secondary">Edit Profile</button>
-              <button class="btn btn-secondary">Share Profile</button>
-            </div>
-            <div class="profile-stats">
-              <span><strong>25</strong> posts</span>
-              <span><strong>553</strong> followers</span>
-              <span><strong>2,112</strong> following</span>
-            </div>
-            <div class="profile-bio">
-              <strong>Sibigi Mani Nair</strong>
-              CEO | Building empires, setting trends.<br />
-              High standards, higher ambitions.<br />
-              Busy making deals, but always open to a good vibe.
-            </div>
-          </div>
+        <nav class="nav-links">
+            <a href="#" onclick="showFeed(event)">Home</a>
+            <a href="#" onclick="showProfile(event)">Profile</a>
+        </nav>
+        <div class="nav-right">
+            <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">लॉग आउट</button>
         </div>
-      </section>
+    </header>
 
-      <section class="feed-grid">
-        <div class="post-card">Post 1</div>
-        <div class="post-card">Post 2</div>
-        <div class="post-card">Post 3</div>
-      </section>
+    <main class="container">
+        <section id="auth-section" class="auth-wrapper">
+            <div class="auth-card">
+                <div class="logo">IMPERIA Festive Edition</div>
+                <p class="auth-subtitle">Please log in or sign up to continue.</p>
 
-    </div>
+                <form id="login-form" class="auth-form" onsubmit="handleAuth(event)">
+                    <div class="form-group">
+                        <label for="login-email">Mobile Number</label>
+                        <input type="text" id="login-email" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Log In</button>
+                </form>
 
-  </main>
+                <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Mobile Number</label>
+                        <input type="tel" id="signup-phone" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-dob">Date of Birth</label>
+                        <input type="date" id="signup-dob" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-aadhaar">Aadhaar Number</label>
+                        <input type="text" id="signup-aadhaar" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-username">Username</label>
+                        <input type="text" id="signup-username" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-pass">Password</label>
+                        <input type="password" id="signup-pass" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Sign Up</button>
+                </form>
 
-  <script>
-    let isSignupMode = false;
-    let isAuthenticated = false;
+                <div class="auth-switch">
+                    <button id="switchBtn" onclick="toggleAuthMode()">Don't have an account? Sign Up</button>
+                </div>
+            </div>
+        </section>
 
-    function switchAuthMode() {
-      isSignupMode = !isSignupMode;
-      document.getElementById('login-form').classList.toggle('hidden', isSignupMode);
-      document.getElementById('signup-form').classList.toggle('hidden', !isSignupMode);
-      document.getElementById('authSubtitle').textContent = isSignupMode
-        ? 'Create a new account to join IMPERIA.'
-        : 'Welcome to IMPERIA Festive Edition. Log in to continue.';
-      document.getElementById('switchText').textContent = isSignupMode
-        ? 'Already have an account?'
-        : "Don't have an account?";
-      document.getElementById('switchBtn').textContent = isSignupMode ? 'Log in' : 'Sign up';
-    }
+        <section id="app-content" class="hidden">
+            <div id="profileSection" class="profile-card">
+                <div class="profile-header">
+                    <div id="avatarPhoto" class="avatar-square"></div>
+                    <div class="profile-details">
+                        <h2 class="profile-username" id="displayName">Sibigi Mani Nair</h2>
+                        <div class="profile-stats">
+                            <span><strong>Posts</strong> 3</span>
+                            <span><strong>Followers</strong> 253</span>
+                            <span><strong>Following</strong> 2,112</span>
+                        </div>
+                        <div class="profile-bio">
+                            <strong>Sibigi Mani Nair</strong><br />
+                            CEO | Building empires, setting trends.<br />
+                            High standards, higher ambitions.<br />
+                            Busy making deals, always open to a good vibe.
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    function handleAuth(event, type) {
-      event.preventDefault();
-      if (type === 'signup') {
-        const username = document.getElementById('signup-username').value.trim();
-        if (username) {
-          document.getElementById('displayUsername').textContent = username;
-        }
-      } else {
-        const emailOrUser = document.getElementById('login-email').value.trim();
-        if (emailOrUser) {
-          document.getElementById('displayUsername').textContent = emailOrUser.split('@')[0];
-        }
-      }
-      isAuthenticated = true;
-      updateView();
-    }
+            <div class="feed-grid">
+                <div class="post-card">Post 1</div>
+                <div class="post-card">Post 2</div>
+                <div class="post-card">Post 3</div>
+            </div>
+        </section>
+    </main>
 
-    function toggleAuth() {
-      isAuthenticated = false;
-      updateView();
-    }
-
-    function showProfile() {
-      if (isAuthenticated) {
-        updateView();
-      }
-    }
-
-    function showFeed(event) {
-      event.preventDefault();
-      if (isAuthenticated) {
-        updateView();
-      }
-    }
-
-    function updateView() {
-      document.getElementById('auth-section').classList.toggle('hidden', isAuthenticated);
-      document.getElementById('app-content').classList.toggle('hidden', !isAuthenticated);
-      document.getElementById('profileBtn').classList.toggle('hidden', !isAuthenticated);
-      document.getElementById('authHeaderBtn').classList.toggle('hidden', !isAuthenticated);
-    }
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>
