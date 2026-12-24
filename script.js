@@ -1,177 +1,210 @@
-// IMPERIA - Firebase Auth & App Script
+// IMPERIA - Complete script.js (Active Firebase Auth, No Mock Stubs)
 
-// 1. Firebase Configuration Stub (Replace with your Firebase config)
-const firebaseConfig = {
-    apiKey:"AlzaSyDraFnDws-Ys3YFcGDb2 gU8SnJ62BSnGcs",
-    authDomain: " https://imperia-168ee.firebaseapp.com",
-    projectId: "Imperia-168ee",
-    storageBucket: "imperia-168ee.appspot.com",
-    messagingSenderId: "1005002535597",
-    appId:"1:1005002535597:web:cda7afa 73a66ec73fc0c24", }; measurementld: "G-75GDWCBZLY"
-
- Initialize Firebase
-
-const app = initializeApp(firebaseConfig); const analytics = getAnalytics(app); </script>
-
-// Initialize Firebase services
-// (Assuming Firebase SDKs are included via script tags in index.html)
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
- const db = firebase.firestore();
-
-// 2. Auth State Management & Navigation
+// Global State
 let currentUser = null;
-
-function navigateTo(screenId) {
-    // Hide all main screen sections
-    const screens = document.querySelectorAll('main > section, main > div');
-    screens.forEach(screen => screen.style.display = 'none');
-
-    // Show target screen
-    const target = document.getElementById(screenId);
-    if (target) {
-        target.style.display = 'block';
-    } else {
-        console.error("Target screen not found:", screenId);
-    }
-}
-
-// 3. Phone Auth Functions
-window.recaptchaVerifier = null;
 let confirmationResult = null;
+let recaptchaVerifier = null;
 
-function setupReCaptcha() {
-    // Initialize reCAPTCHA verifier for phone auth
-    /*
-    if (!window.recaptchaVerifier && firebase.auth) {
-        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-            'size': 'invisible',
-            'callback': (response) => {
-                // reCAPTCHA solved, allow signInWithPhoneNumber
-            }
-        });
-    }
-    */
+// Ensure Firestore reference is available (assumes firebaseConfig is initialized in HTML)
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// 1. Multi-Page Navigation
+function navigateTo(screenId) {
+  const screens = document.querySelectorAll('.screen, .page');
+  screens.forEach((screen) =&gt; {
+    screen.style.display = 'none';
+    screen.classList.remove('active');
+  });
+
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.add('active');
+  } else {
+    console.error("Screen not found:", screenId);
+  }
 }
 
-function sendOTP(phoneNumber) {
-    if (!phoneNumber) {
-        alert("कृपया फ़ोन नंबर दर्ज करें।");
-        return;
-    }
-    
-    console.log("OTP भेजने की प्रक्रिया शुरू:", phoneNumber);
-    // Setup reCAPTCHA if not already done
-    setupReCaptcha();
-
-    // Firebase Phone Auth
-    /*
-    firebase.auth().signInWithPhoneNumber(phoneNumber, window.recaptchaVerifier)
-        .then((result) => {
-            confirmationResult = result;
-            navigateTo('otp-verification-screen');
-            alert("OTP भेज दिया गया है!");
-        })
-        .catch((error) => {
-            console.error("OTP भेजने में त्रुटि:", error);
-            alert("OTP नहीं भेजा जा सका। कृपया नंबर जाँचें।");
-        });
-    */
-    
-    // Mock flow for demonstration/testing without breaking
-    navigateTo('otp-verification-screen');
+// 2. reCAPTCHA Setup
+function setupRecaptcha(containerId = 'recaptcha-container') {
+  if (!recaptchaVerifier) {
+    recaptchaVerifier = new firebase.auth.RecaptchaVerifier(containerId, {
+      size: 'invisible',
+      callback: () =&gt; {
+        console.log("reCAPTCHA verified");
+      },
+      'expired-callback': () =&gt; {
+        console.warn("reCAPTCHA expired. Resetting...");
+        if (recaptchaVerifier) {
+          recaptchaVerifier.clear();
+          recaptchaVerifier = null;
+        }
+      }
+    });
+  }
+  return recaptchaVerifier;
 }
 
-function verifyOTP(otpCode) {
-    if (!otpCode) {
-        alert("कृपया प्राप्त OTP दर्ज करें।");
-        return;
-    }
+// 3. Phone Auth: Send OTP &amp; Verify OTP
+function sendOTP() {
+  const phoneInput = document.getElementById('phone-number');
+  if (!phoneInput) {
+    alert("फोन नंबर इनपुट फील्ड नहीं मिला।");
+    return;
+  }
 
-    /*
-    if (confirmationResult) {
-        confirmationResult.confirm(otpCode).then((result) => {
-            // User signed in successfully
-            currentUser = result.user;
-            saveUserToFirestore(currentUser);
-            navigateTo('app-dashboard');
-        }).catch((error) => {
-            console.error("OTP सत्यापन विफल:", error);
-            alert("गलत OTP। कृपया पुनः प्रयास करें।");
-        });
-    }
-    */
-    
-    // Mock verification for demonstration
-    currentUser = { uid: "mock_user_123", phoneNumber: "+919876543210" };
-    navigateTo('app-dashboard');
+  let phoneNumber = phoneInput.value.trim();
+  if (!phoneNumber) {
+    alert("कृपया अपना फोन नंबर दर्ज करें।");
+    return;
+  }
+  if (!phoneNumber.startsWith('+')) {
+    phoneNumber = '+91' + phoneNumber;
+  }
+
+  const appVerifier = setupRecaptcha('recaptcha-container');
+
+  auth.signInWithPhoneNumber(phoneNumber, appVerifier)
+    .then((result) =&gt; {
+      confirmationResult = result;
+      alert("OTP सफलतापूर्वक भेज दिया गया है।");
+      navigateTo('otp-screen');
+    })
+    .catch((error) =&gt; {
+      console.error("SMS Send Error:", error);
+      alert("OTP भेजने में समस्या आई: " + error.message);
+      if (recaptchaVerifier) {
+        recaptchaVerifier.clear();
+        recaptchaVerifier = null;
+      }
+    });
 }
 
-// 4. Firestore User Management
+function verifyOTP() {
+  const otpInput = document.getElementById('otp-input');
+  if (!otpInput) {
+    alert("OTP इनपुट फील्ड नहीं मिला।");
+    return;
+  }
+
+  const code = otpInput.value.trim();
+  if (!code || code.length !== 6) {
+    alert("कृपया सही 6 अंकों का OTP दर्ज करें।");
+    return;
+  }
+
+  if (!confirmationResult) {
+    alert("पहले OTP भेजें।");
+    return;
+  }
+
+  confirmationResult.confirm(code)
+    .then((result) =&gt; {
+      currentUser = result.user;
+      return saveUserToFirestore(currentUser);
+    })
+    .then(() =&gt; {
+      alert("सत्यापन सफल!");
+      navigateTo('home-screen');
+    })
+    .catch((error) =&gt; {
+      console.error("OTP Verification Error:", error);
+      alert("गलत OTP या सत्यापन में समस्या: " + error.message);
+    });
+}
+
+// 4. Save User to Firestore
 function saveUserToFirestore(user) {
-    /*
-    db.collection("users").doc(user.uid).set({
-        uid: user.uid,
-        phoneNumber: user.phoneNumber,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true }).catch(error => console.error("Firestore Error:", error));
-    */
+  if (!user) return Promise.resolve();
+
+  const userRef = db.collection("users").doc(user.uid);
+  return userRef.set({
+    uid: user.uid,
+    phoneNumber: user.phoneNumber || "",
+    lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true })
+    .then(() =&gt; {
+      console.log("User saved to Firestore:", user.uid);
+    })
+    .catch((error) =&gt; {
+      console.error("Firestore Save Error:", error);
+      throw error;
+    });
 }
 
+// 5. Logout User
 function logoutUser() {
-    
-    firebase.auth().signOut().then(() => {
-        currentUser = null;
-        navigateTo('login-screen');
-    }).catch(error => console.error("Logout Error:", error));
-    
-    
-    currentUser = null;
-    navigateTo('login-screen');
-}function deleteAccount() {
-    if (!confirm("क्या आप वाकई अपना खाता डिलीट करना चाहते हैं? यह कार्रवाई वापस नहीं ली जा सकती।")) {
-        return;}
-
-    if (currentUser) {
-        /*
-        // 1. Delete user document from Firestore
-        db.collection("users").doc(currentUser.uid).delete()
-            .then(() => {
-                // 2. Delete Auth user
-                return currentUser.delete();
-            })
-            .then(() => {
-                alert("आपका खाता सफलतापूर्वक डिलीट कर दिया गया है।");
-                navigateTo('login-screen');
-            })
-            .catch((error) => {
-                console.error("Account Deletion Error:", error);
-                alert("खाता डिलीट करने में समस्या आई।");
-            });
-        */
-        
-        // Direct clean removal as discussed
-        currentUser = null;
-        alert("आपका खाता डिलीट कर दिया गया है।");
-        navigateTo('login-screen');
-    } else {
-        alert("कोई सक्रिय उपयोगकर्ता नहीं मिला।");
-    }
+  auth.signOut()
+    .then(() =&gt; {
+      currentUser = null;
+      confirmationResult = null;
+      navigateTo('login-screen');
+    })
+    .catch((error) =&gt; {
+      console.error("Logout Error:", error);
+      alert("लॉगआउट करने में समस्या आई।");
+    });
 }
 
-// 5. App Initialization & Event Listeners
-document.addEventListener('DOMContentLoaded', () => {
-    console.log("IMPERIA Script Loaded");
-    
-    // Ensure remove() functionality works safely across browsers
-    if (!('remove' in Element.prototype)) {
-        Element.prototype.remove = function() {
-            if (this.parentNode) {
-                this.parentNode.removeChild(this);
-            }
-        };
-    }
+// 6. Delete Account (Firestore + Firebase Auth)
+function deleteAccount() {
+  if (!confirm("क्या आप वाकई अपना खाता डिलीट करना चाहते हैं? यह क्रिया वापस नहीं ली जा सकती।")) {
+    return;
+  }
 
-    // Default view
-    navigateTo('login-screen');
+  const user = auth.currentUser || currentUser;
+  if (!user) {
+    alert("कोई सक्रिय उपयोगकर्ता नहीं मिला।");
+    return;
+  }
+
+  // 1. Delete user document from Firestore
+  db.collection("users").doc(user.uid).delete()
+    .then(() =&gt; {
+      // 2. Delete Auth user
+      return user.delete();
+    })
+    .then(() =&gt; {
+      currentUser = null;
+      confirmationResult = null;
+      alert("आपका खाता डिलीट कर दिया गया है।");
+      navigateTo('login-screen');
+    })
+    .catch((error) =&gt; {
+      console.error("Account Deletion Error:", error);
+      if (error.code === 'auth/requires-recent-login') {
+        alert("सुरक्षा के लिए, कृपया खाता डिलीट करने से पहले दोबारा लॉगिन करें।");
+        logoutUser();
+      } else {
+        alert("खाता डिलीट करने में समस्या आई।");
+      }
+    });
+}
+
+// 7. App Initialization &amp; Event Listeners
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.log("IMPERIA Script Loaded");
+
+  // Ensure remove() functionality works safely across browsers
+  if (!('remove' in Element.prototype)) {
+    Element.prototype.remove = function() {
+      if (this.parentNode) {
+        this.parentNode.removeChild(this);
+      }
+    };
+  }
+
+  // Track real Firebase Auth state
+  auth.onAuthStateChanged((user) =&gt; {
+    if (user) {
+      currentUser = user;
+      console.log("Active user:", user.uid);
+      navigateTo('home-screen');
+    } else {
+      currentUser = null;
+      navigateTo('login-screen');
+    }
+  });
 });
