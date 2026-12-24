@@ -8,18 +8,26 @@ document.addEventListener('DOMContentLoaded', () => {
         authSection.classList.add('hidden');
         appSection.classList.remove('hidden');
     }
+signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.querySelector('#signup-name').value;
+    const phone = document.querySelector('#signup-mobile').value;
+    const dob = document.querySelector('#signup-dob').value;
+    const aadhaar = document.querySelector('#signup-aadhaar').value;
+    const user = document.querySelector('#username').value;
+    const pass = document.querySelector('#password').value;
 
-    signupForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const user = document.querySelector('#signup-user').value;
-        const pass = document.querySelector('#signup-pass').value;
+    const users = JSON.parse(localStorage.getItem('users')) || {};
+    users[user] = pass;
+    localStorage.setItem('users', JSON.stringify(users));
 
-        const users = JSON.parse(localStorage.getItem('users')) || {};
-        users[user] = pass;
-        localStorage.setItem('users', JSON.stringify(users));
+    alert('खाता बन गया। अब लॉग-इन करें!');
+    signupForm.reset();
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('signup-form').classList.add('hidden');
+});
 
-        alert('खाता बन गया। अब लॉग-इन करें।');
-        signupForm.reset();
+
         document.getElementById('login-form').classList.remove('hidden');
         document.getElementById('signup-form').classList.add('hidden');
     });
