@@ -7,18 +7,57 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="dashboard-container">
+    <div id="app-container">
+        <!-- Header -->
+        <header id="main-header">
+            <h1>Imperia</h1>
+            <div id="auth-controls">
+                <button id="loginBtn">Login</button>
+                <button id="logoutBtn" style="display:none;">Logout</button>
+                <button id="deleteAccountBtn" style="display:none;">Delete Account</button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
         <aside id="sidebar">
-            <h2>Privacy Controls</h2>
-            <ul>
-                <li><button id="encryptedGroupsBtn">Encrypted Groups</button></li>
-                <li><button id="personalFeedBtn">Personal Feed</button></li>
-            </ul>
+            <nav>
+                <ul>
+                    <li><button id="feedBtn">Social Feed</button></li>
+                    <li><button id="videoBtn">Video Hub</button></li>
+                    <li><button id="analyticsBtn">Analytics</button></li>
+                </ul>
+            </nav>
         </aside>
-        <main id="feed-area">
-            <div id="news-ticker">Loading news...</div>
-            <h1>Imperia Feed</h1>
-            <div id="feedContent"></div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Auth Section -->
+            <section id="auth-section">
+                <!-- Login form content will be injected or toggled -->
+            </section>
+
+            <!-- Video Hub Section -->
+            <section id="video-section" style="display:none;">
+                <h2>Video Hub</h2>
+                <div id="video-player-container">
+                    <!-- Video player element -->
+                </div>
+                <div id="video-feed">
+                    <!-- Video items -->
+                </div>
+            </section>
+
+            <!-- Social Feed Section -->
+            <section id="feed-section">
+                <h2>Social Feed</h2>
+                <div id="post-creator">
+                    <textarea id="postInput" placeholder="What's happening?"></textarea>
+                    <button id="submitPostBtn">Post</button>
+                </div>
+                <div id="posts-container">
+                    <!-- Posts will appear here -->
+                </div>
+            </section>
         </main>
     </div>
     <script src="script.js"></script>
