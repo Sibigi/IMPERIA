@@ -1,109 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IMPERIA - Festive Edition</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPERIA</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+  <header>
+    <div class="logo">IMPERIA</div>
+    <img src="logo.png" alt="logo" style="height: 30px;">
+    <nav class="nav-links">
+      <a href="#" onclick="showFeed(event)">Home</a>
+      <a href="#" onclick="showProfile(event)">Profile</a>
+    </nav>
+    <nav class="nav-right">
+      <button id="logutBtn" class="btn btn-secondary hidden" onclick="logut()">लॉग आउट</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="auth-section" class="auth-wrapper">
+      <div class="auth-card">
         <div class="logo">IMPERIA</div>
-        <img src=logo.png" alt="Logo"style="height:30px;"|
-        <nav class="nav-links">
-            <a href="#" onclick="showFeed(event)">Home</a>
-            <a href="#" onclick="showProfile(event)">Profile</a>
-        </nav>
-        <div class="nav-right">
-            <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">लॉग आउट</button>
+        <p class="auth-subtitle">Please log in or sign up to continue.</p>
+
+        <!-- Log In Form -->
+        <form id="login-form" class="auth-form" onsubmit="handleAuth(event)">
+          <div class="form-group">
+            <label for="login-email">Mobile Number</label>
+            <input type="text" id="login-email" required />
+          </div>
+          <div class="form-group">
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">Log In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-phone">Mobile Number</label>
+            <input type="tel" id="signup-phone" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-dob">Date of Birth</label>
+            <input type="date" id="signup-dob" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-aadhaar">Aadhaar Number</label>
+            <input type="text" id="signup-aadhaar" required pattern="[0-9]{12}" title="12 अंकों का आधार नंबर डालें" placeholder="12 अंकों का आधार" />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <input type="text" id="signup-signup-username" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">Sign Up</button>
+        </form>
+
+        <div class="auth-switch">
+          <button id="switchBtn" class="btn btn-link" onclick="toggleAuthMode()">Don't have an account? Sign Up</button>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="container">
-        <section id="auth-section" class="auth-wrapper">
-            <div class="auth-card">
-                <div class="logo">IMPERIA Festive Edition</div>
-                <p class="auth-subtitle">Please log in or sign up to continue.</p>
-
-                <form id="login-form" class="auth-form" onsubmit="handleAuth(event)">
-                    <div class="form-group">
-                        <label for="login-email">Mobile Number</label>
-                        <input type="text" id="login-email" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="login-pass">Password</label>
-                        <input type="password" id="login-pass" required />
-                    </div>
-                    <button type="submit" class="btn btn-primary auth-submit">Log In</button>
-                </form>
-
-                <form id="signup-form" class="auth-form hidden" onsubmit="handleAuth(event)">
-                    <div class="form-group">
-                        <label for="signup-name">Full Name</label>
-                        <input type="text" id="signup-name" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-phone">Mobile Number</label>
-                        <input type="tel" id="signup-phone" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-dob">Date of Birth</label>
-                        <input type="date" id="signup-dob" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-aadhaar">Aadhaar Number</label>
-                        <input type="text" id="signup-aadhaar" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-email">Email</label>
-                        <input type="email" id="signup-email" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-username">Username</label>
-                        <input type="text" id="signup-username" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="signup-pass">Password</label>
-                        <input type="password" id="signup-pass" required />
-                    </div>
-                    <button type="submit" class="btn btn-primary auth-submit">Sign Up</button>
-                </form>
-
-                <div class="auth-switch">
-                    <button id="switchBtn" onclick="toggleAuthMode()">Don't have an account? Sign Up</button>
-                </div>
+    <!-- App Content Area (Hidden by default) -->
+    <section id="app-content" class="hidden">
+      <div id="profileSection" class="profile-card">
+        <div class="profile-header">
+          <div id="avatarPhoto" class="avatar-square"></div>
+          <div class="profile-details">
+            <h2 class="profile-username" id="displayName">Sibigi Mani Nair</h2>
+            <div class="profile-stats">
+              <span><strong>0</strong> Posts</span>
+              <span><strong>253</strong> Followers</span>
+              <span><strong>2,112</strong> Following</span>
             </div>
-        </section>
+          </div>
+        </div>
+        <div class="profile-bio">
+          <strong>Sibigi Mani Nair</strong><br />
+          CEO | Building empires, setting trends.<br />
+          High standards, higher ambitions.<br />
+          Busy making deals, always open to a good vibe.
+        </div>
+      </div>
 
-        <section id="app-content" class="hidden">
-            <div id="profileSection" class="profile-card">
-                <div class="profile-header">
-                    <div id="avatarPhoto" class="avatar-square"></div>
-                    <div class="profile-details">
-                        <h2 class="profile-username" id="displayName">Sibigi Mani Nair</h2>
-                        <div class="profile-stats">
-                            <span><strong>Posts</strong> 3</span>
-                            <span><strong>Followers</strong> 253</span>
-                            <span><strong>Following</strong> 2,112</span>
-                        </div>
-                        <div class="profile-bio">
-                            <strong>Sibigi Mani Nair</strong><br />
-                            CEO | Building empires, setting trends.<br />
-                            High standards, higher ambitions.<br />
-                            Busy making deals, always open to a good vibe.
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="feed-grid">
+        <div class="post-card">Post 1</div>
+        <div class="post-card">Post 2</div>
+        <div class="post-card">Post 3</div>
+      </div>
+    </section>
+  </main>
 
-            <div class="feed-grid">
-                <div class="post-card">Post 1</div>
-                <div class="post-card">Post 2</div>
-                <div class="post-card">Post 3</div>
-            </div>
-        </section>
-    </main>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
