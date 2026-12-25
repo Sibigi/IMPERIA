@@ -163,37 +163,7 @@
     </section>
   </main>
 
-  <!-- Intro Logo -> Video -> Auth Transition Script -->
-  <script>
-    (function () {
-      const video = document.getElementById('introVideo');
-      const introScreen = document.getElementById('intro-screen');
-      const authScreen = document.getElementById('authScreen');
 
-      function showAuth() {
-        if (introScreen) {
-          introScreen.classList.add('fade-out');
-        }
-        if (authScreen) {
-          authScreen.style.display = 'flex';
-          authScreen.classList.add('active');
-        }
-      }
-
-      // Start Intro.mp4 right as the logo zooms out
-      setTimeout(() => {
-        if (video) {
-          video.play().catch(() => showAuth());
-        } else {
-          showAuth();
-        }
-      }, 2500);
-
-      if (video) {
-        video.addEventListener('ended', showAuth);
-        video.addEventListener('error', showAuth);
-      }
-    })();
   </script>
 
   <!-- App & Firebase Logic -->
