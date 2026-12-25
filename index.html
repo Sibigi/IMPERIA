@@ -1,166 +1,201 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMPERIA</title>
-    <link rel="style.ss" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPERIA</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="splash-container">
-        <!-- 1. Logo Screen (logo.png + IMPERIA) -->
-        <section class="logo-screen" id="logo-screen">
-            <img src="logo.png" alt="IMPERIA Logo" class="imperia-logo">
-            <div class="logo-text">IMPERIA</div>
-        </section>
+  <main class="splash-container">
+    <!-- 1. Logo Screen -->
+    <section class="logo-screen" id="logo-screen">
+      <img src="logo.png" alt="IMPERIA Logo" class="imperia-logo">
+      <div class="logo-text">IMPERIA</div>
+    </section>
+    <!-- 2. Intro Video Screen -->
+    <section class="video-screen intro-container" id="intro-screen">
+      <video id="introVideo" muted playsinline preload="auto">
+        <source src="Intro.mp4" type="video/mp4">
+      </video>
+    </section>
+    <!-- 3. Auth Screen -->
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <h1 class="auth-title">IMPERIA</h1>
+        <p class="auth-subtitle">आगे बढ़ने के लिए लॉगिन या साइन अप करें</p>
+        <div class="btn-group">
+          <button class="btn btn-login" id="loginBtn" type="button" onclick="navigateTo('login-screen')">
+            Log In
+          </button>
+          <button class="btn btn-signup" id="signupBtn" type="button" onclick="navigateTo('signup-screen')">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- 4. Login Screen -->
+    <section class="auth-screen" id="login-screen" style="display: none;">
+      <div class="auth-card">
+        <h1 class="auth-title">Log In</h1>
+        <p class="auth-subtitle">अपना मोबाइल नंबर दर्ज करें</p>
+        <div class="input-group">
+          <select id="countryCode" name="countryCode">
+            <option value="+91">+91 India</option>
+            <option value="+1">+1 USA</option>
+          </select>
+          <input type="tel" id="phoneNumber" placeholder="+91 98765 43210" autocomplete="tel">
+        </div>
+        <div id="recaptcha-container"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" onclick="send OTP(document.getElementById('phoneNumber').value)">
+            Send OTP
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen'">
+            Back
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- 5. OTP Verification Screen -->
+    <section class="auth-screen" id="otp-verification-screen" style="display: none;">
+      <div class="auth-card">
+        <h1 class="auth-title">OTP वेरिफिकेशन</h1>
+        <p class="auth-subtitle">आपके नंबर पर भेजा गया OTP दर्ज करें</p>
+        <div class="input-group">
+          <input type="text" id="otpCode" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric">
 
-        <!-- 2. Intro Video Screen (Intro.mp4) -->
-        <section class="video-screen intro-container" id="intro-screen">
-            <video id="introVideo" muted playsinline preload="auto">
-                <source src="Intro.mp4" type="video/mp4">
-            </video>
-        </section>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" onclick="verifyOTP(document.getElementById('otpCode').value)">
+            Verify OTP
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="navigateTo('login-screen')">
+            Back
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- 6. Sign Up Screen -->
+    <section class="auth-screen" id="signup-screen" style="display none;">
+      <div class="auth-card">
+        <h1 class="auth-title">Sign Up</h1>
+        <p class="auth-subtitle">नया IMPERIA अकाउंट बनाएँ</p>
+        <div class="inputgroup">
+          <input type="text" id="signupName" placeholder="पूरा नाम">
+        </div>
+        <div class="input-group">
+          <input type="tel" id="signupPhone" placeholder="+91 98765 43210" autocomplete="tel">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" onclick="send OTP(document.getElementById('signupPhone').value)">
+            Create Account
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen'">
+            Back
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- 7. App Dashboard -->
+    <<section class="auth-screen" id="app-dashboard" style="display: none;">
+      <div class="auth-card">
+        <h1 class="auth-title">IMPERIA</h1>
+        <p class="auth-subtitle">आप सफलतापूर्वक लॉगिन हो चुके हैं।&lt;/p&gt;
+        <div class="btn-group">
 
-        <!-- 3. Auth Screen (Login / Sign Up) -->
-        <section class="auth-screen" id="authScreen">
-            <div class="auth-card">
-                <h1 class="auth-title">IMPERIA</h1>
-                <p class="auth-subtitle">आगे बढ़ने के लिए लॉगिन या साइन अप करें</p>
+          <button class="btn btn-primary" type="button" onclick="logoutUser()">
+            Log Out
+          </button>
+          <button class="btn btn-secondary" type="button" onclick="deleteAccount()">
+            Delete Account
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                <div class="btn-group">
-                    <button class="btn btn-login" id="loginBtn" type="button" onclick="navigateTo('login-screen')">
-                        Log In
-                    </button>
-                    <button class="btn btn-signup" id="signupBtn" type="button" onclick="navigateTo('signup-screen')">
-                        Sign Up
-                    </button>
-                </div>
-            </div>
-        </section>
+  <!-- Intro Logo -> Video -> Auth Transition Script -->
+  <script>
+    (function () {
+      const video = document.getElementById('introVideo');
+      const introScreen = document.getElementById('intro-screen');
+      const authScreen = document.getElementById('authScreen');
 
-        <!-- 4. Login Screen (Phone + OTP) -->
-        <section class="auth-screen" id="login-screen" style="display: none;">
-            <div class="auth-card">
-                <h1 class="auth-title">Log In</h1>
-                <p class="auth-subtitle">अपना मोबाइल नंबर दर्ज करें</p>
+      function showAuth() {
+        if (introScreen) {
+          introScreen.classList.add('fade-out');
+        }
+        if (authScreen) {
+          authScreen.style.display = 'flex';
+          authScreen.classList.add('active');
+        }
+      }
 
-                <div class="input-group">
-                    <input> <select id="countryCode" name="countryCode">
-  <option value="+91">+91</ India</option>
-  <option value="+1">+1 USA</option>
-</select>
- type="tel" id="phoneNumber" placeholder="+91 98765 43210" autocomplete="tel">
-                </div>
-                <div id="recaptcha-container"></div>
+      // Start Intro.mp4 right as the logo zooms out
+      setTimeout(() => {
+        if (video) {
+          video.play().catch(() => showAuth());
+        } else {
+          showAuth();</td>
+          </button>
+        </div>
+      </div>
+    </section>
 
-                <div class="btn-group">
-                    <button class="btn btn-primary" type="button" onclick="sendOTP(document.getElementById('phoneNumber').value)">
-                    <button class="btn btn-primary" type="button" onclick="sendOTP()">Send OTP</button>
+    <!-- 7. App Dashboard -->
+    <section class="auth-screen" id="app-dashboard" style="display: none;">
+      <div class="auth-card">
+        <h1 class="auth-title">IMPERIA</h1>
+        <p class="auth-subtitle">आप सफलतापूर्वक लॉगिन हो चुके हैं।</p>
+        <div class="btn-group">
+          <!-- Button to trigger logout -->
+          <button class="btn btn-primary" type="button" onclick="logoutUser()">
+            Log Out
+          </button>
+          <!-- Button to trigger account deletion -->
+          <button class="btn btn-secondary" type="button" onclick="deleteAccount()">
+            Delete Account
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                    <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen')">
-                        Back
-                    </button>
-                </div>
-            </div>
-        </section>
+  <!-- Intro Logo -> Video -> Auth Transition Script -->
+  <script>
+    (function () {
+      const video = document.getElementById('introVideo');
+      const introScreen = document.getElementById('intro-screen');
+      const authScreen = document.getElementById('authScreen');
 
-        <!-- 5. OTP Verification Screen -->
-        <section class="auth-screen" id="otp-verification-screen" style="display: none;">
-            <div class="auth-card">
-                <h1 class="auth-title">OTP वेरिफिकेशन</h1>
-                <p class="auth-subtitle">आपके नंबर पर भेजा गया OTP दर्ज करें</p>
+      function showAuth() {
+        if (introScreen) {
+          introScreen.classList.add('fade-out');
+        }
+        if (authScreen) {
+          authScreen.style.display = 'flex';
+          authScreen.classList.add('active');
+        }
+      }
 
-                <div class="input-group">
-                    <input type="text" id="otpCode" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric">
-                </div>
+      // Start Intro.mp4 right as the logo zooms out
+      setTimeout(() => {
+        if (video) {
+          video.play().catch(() => showAuth());
+        } else {
+          showAuth();
+        }
+      }, 2500);
 
-                <div class="btn-group">
-                    <button class="btn btn-primary" type="button" onclick="verifyOTP(document.getElementById('otpCode').value)">
-                        Verify OTP
-                    </button>
-                    <button class="btn btn-secondary" type="button" onclick="navigateTo('login-screen')">
-                        Back
-                    </button>
-                </div>
-            </div>
-        </section>
+      if (video) {
+        video.addEventListener('ended', showAuth);
+        video.addEventListener('error', showAuth);
+      }
+    })();
+  </script>
 
-        <!-- 6. Sign Up Screen -->
-        <section class="auth-screen" id="signup-screen" style="display: none;">
-            <div class="auth-card">
-                <h1 class="auth-title">Sign Up</h1>
-                <p class="auth-subtitle">नया IMPERIA अकाउंट बनाएँ</p>
-
-                <div class="input-group">
-                    <input type="text" id="signupName" placeholder="पूरा नाम">
-                </div>
-                <div class="input-group">
-                    <input type="tel" id="signupPhone" placeholder="+91 98765 43210" autocomplete="tel">
-                </div>
-
-                <div class="btn-group">
-                    <button class="btn btn-primary" type="button" onclick="navigate To'signup-screen'(document.getElementById('signupPhone').value)">
-                        Create Account
-                    </button>
-                    <button class="btn btn-secondary" type="button" onclick="navigateTo('authScreen')">
-                        Back
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. App Dashboard -->
-        <section class="auth-screen" id="app-dashboard" style="display: none;">
-            <div class="auth-card">
-                <h1 class="auth-title">IMPERIA</h1>
-                <p class="auth-subtitle">आप सफलतापूर्वक लॉगिन हो चुके हैं।</p>
-
-                <div class="btn-group">
-                    <button class="btn btn-primary" type="button" onclick="logoutUser()">
-                        Log Out
-                    </button>
-                    <button class="btn btn-secondary" type="button" onclick="deleteAccount()">
-                        Delete Account
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Intro Logo -> Video -> Auth Transition Script -->
-    <script>
-        (function () {
-            const video = document.getElementById('introVideo');
-            const introScreen = document.getElementById('intro-screen');
-            const authScreen = document.getElementById('authScreen');
-
-            function showAuth() {
-                if (introScreen) {
-                    introScreen.classList.add('fade-out');
-                }
-                if (authScreen) {
-                    authScreen.style.display = 'flex';
-                    authScreen.classList.add('active');
-                }
-            }
-
-            // Start Intro.mp4 right as the logo zooms out
-            setTimeout(() => {
-                if (video) {
-                    video.play().catch(() => showAuth());
-                } else {
-                    showAuth();
-                }
-            }, 2500);
-
-            if (video) {
-                video.addEventListener('ended', showAuth);
-                video.addEventListener('error', showAuth);
-            }
-        })();
-    </script>
-
-    <!-- App & Firebase Logic -->
-    <script src="script.js"></script>
+  <!-- App & Firebase Logic -->
+  <script src="script.js"></script>
 </body>
 </html>
